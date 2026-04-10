@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>İnternet Programcılığı I – Ders Notları</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Nunito:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-main:      #0d1117;
+      --bg-card:      #161b22;
+      --bg-sidebar:   #0d1117;
+      --bg-nav:       #161b22ee;
+      --border:       #30363d;
+      --accent:       #58a6ff;
+      --accent2:      #f78166;
+      --accent3:      #3fb950;
+      --accent4:      #d2a8ff;
+      --text-primary: #e6edf3;
+      --text-muted:   #8b949e;
+      --code-bg:      #1e2432;
+      --tag-php:      #7c3aed;
+      --warning:      #f0883e;
+      --info:         #56a2e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    .top-nav {
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: fixed; top:0; width:100%; z-index:1050;
+      padding: .6rem 1.2rem;
+    }
+    .top-nav .brand { font-family:'Sora',sans-serif; font-weight:800; font-size:1.15rem; color:var(--accent); text-decoration:none; }
+    .top-nav .brand span { color: var(--accent2); }
+    .top-nav .badge-php { background:var(--tag-php); color:#fff; font-size:.68rem; padding:3px 8px; border-radius:99px; font-family:'Sora',sans-serif; }
+    .test-btn { background: linear-gradient(135deg,#f78166,#d2a8ff); border:none; color:#fff; font-family:'Sora',sans-serif; font-weight:700; padding:.42rem 1.1rem; border-radius:8px; font-size:.83rem; transition:transform .2s, box-shadow .2s; text-decoration:none; }
+    .test-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px #d2a8ff44; color:#fff; }
+
+    /* ── LAYOUT ── */
+    .page-wrap { display:flex; padding-top:60px; min-height:100vh; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width:270px; min-width:270px;
+      background:var(--bg-sidebar);
+      border-right:1px solid var(--border);
+      position:fixed; top:60px; bottom:0; overflow-y:auto;
+      padding:1.5rem .75rem;
+      scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+    }
+    .sidebar::-webkit-scrollbar { width:4px; }
+    .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+    .sidebar .sec-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); padding: .5rem .75rem .3rem; margin-top:.5rem; }
+    .sidebar .nav-link { color:var(--text-muted); font-size:.85rem; padding:.38rem .75rem; border-radius:7px; display:flex; align-items:center; gap:.55rem; transition:all .2s; font-family:'Nunito',sans-serif; font-weight:600; }
+    .sidebar .nav-link i { width:16px; text-align:center; font-size:.8rem; }
+    .sidebar .nav-link:hover, .sidebar .nav-link.active { color:var(--accent); background:#58a6ff14; }
+    .sidebar .nav-link.active { border-left:3px solid var(--accent); }
+
+    /* ── MAIN ── */
+    .main-content { margin-left:270px; padding:2rem 2.5rem; flex:1; max-width:960px; }
+    @media(max-width:900px) { .sidebar { display:none; } .main-content { margin-left:0; padding:1.2rem; } }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1f35 0%, #0d1117 60%);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:2.5rem 2rem;
+      margin-bottom:2.5rem;
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:'';
+      position:absolute; top:-60px; right:-60px;
+      width:280px; height:280px;
+      background: radial-gradient(circle, #58a6ff22, transparent 70%);
+      border-radius:50%;
+    }
+    .hero .week-tag { background:#58a6ff22; color:var(--accent); border:1px solid #58a6ff44; border-radius:99px; font-size:.75rem; font-weight:700; padding:4px 14px; display:inline-block; margin-bottom:.75rem; font-family:'Sora',sans-serif; }
+    .hero h1 { font-family:'Sora',sans-serif; font-weight:800; font-size:2rem; color:#fff; margin-bottom:.5rem; }
+    .hero p { color:var(--text-muted); font-size:.95rem; max-width:600px; margin-bottom:1.2rem; }
+    .hero .meta span { font-size:.8rem; color:var(--text-muted); margin-right:1.2rem; }
+    .hero .meta i { color:var(--accent); margin-right:.3rem; }
+
+    /* ── SECTION TITLES ── */
+    .s-title {
+      font-family:'Sora',sans-serif; font-weight:800; font-size:1.45rem;
+      color:#fff; margin:0 0 .4rem;
+      display:flex; align-items:center; gap:.6rem;
+    }
+    .s-title .icon-dot { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0; }
+    .s-desc { color:var(--text-muted); font-size:.88rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border); padding-bottom:1rem; }
+
+    /* ── SECTION BLOCKS ── */
+    .topic-section { margin-bottom:3.5rem; scroll-margin-top:80px; }
+
+    /* ── CARDS ── */
+    .info-card {
+      background:var(--bg-card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:1.4rem 1.5rem;
+      margin-bottom:1.2rem;
+    }
+    .info-card h5 { font-family:'Sora',sans-serif; font-weight:700; font-size:1rem; margin-bottom:.75rem; }
+    .info-card ul { padding-left:1.2rem; color:var(--text-muted); margin-bottom:0; }
+    .info-card ul li { margin-bottom:.3rem; }
+    .info-card ul li span { color:var(--text-primary); }
+
+    /* ── TABLE CARD ── */
+    .table-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:1.2rem; }
+    .table-card table { margin:0; background:transparent !important; }
+    .table-card thead th { background:#1e2432 !important; color:var(--accent) !important; font-family:'Sora',sans-serif; font-size:.82rem; border-color:var(--border) !important; font-weight:700; }
+    .table-card td, .table-card th { border-color:var(--border) !important; color:var(--text-primary) !important; font-size:.88rem; padding:.55rem .9rem; background:transparent !important; }
+    .table-card tbody tr { background:transparent !important; }
+    .table-card tbody tr:nth-of-type(odd) { background:transparent !important; }
+    .table-card tbody tr:nth-of-type(even) { background:#ffffff06 !important; }
+    .table-card tr:hover td { background:#58a6ff12 !important; }
+    /* Bootstrap table override for dark mode */
+    .table { --bs-table-bg:transparent; --bs-table-striped-bg:transparent; --bs-table-hover-bg:transparent; --bs-table-color:var(--text-primary); --bs-table-border-color:var(--border); }
+
+    /* ── CODE BLOCKS ── */
+    .code-wrap { background:var(--code-bg); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin:1rem 0; }
+    .code-header { background:#1a2030; padding:.5rem 1rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    .code-header .lang-badge { font-size:.7rem; font-weight:700; font-family:'Sora',sans-serif; color:var(--accent4); background:#7c3aed22; border:1px solid #7c3aed44; border-radius:99px; padding:2px 10px; }
+    .code-header .copy-btn { font-size:.72rem; color:var(--text-muted); background:none; border:1px solid var(--border); border-radius:6px; padding:3px 10px; cursor:pointer; transition:all .2s; }
+    .code-header .copy-btn:hover { color:#fff; border-color:#58a6ff66; }
+    .code-wrap pre { margin:0; padding:1.2rem 1.4rem; overflow-x:auto; }
+    .code-wrap code { font-family:'JetBrains Mono',monospace; font-size:.83rem; color:#e6edf3; line-height:1.7; }
+
+    /* PHP syntax colors */
+    .php-tag    { color:#f78166; }
+    .php-kw     { color:#ff7b72; font-weight:600; }
+    .php-var    { color:#79c0ff; }
+    .php-str    { color:#a5d6ff; }
+    .php-fn     { color:#d2a8ff; }
+    .php-num    { color:#f2cc60; }
+    .php-cmt    { color:#8b949e; font-style:italic; }
+    .php-op     { color:#ff9a3c; }
+    .php-out    { color:#3fb950; }
+
+    /* ── CALLOUTS ── */
+    .callout { border-radius:10px; padding:1rem 1.2rem; margin:1rem 0; border-left:4px solid; font-size:.88rem; }
+    .callout-info  { background:#1e3a5f22; border-color:#58a6ff; color:#a8d1ff; }
+    .callout-warn  { background:#5c3a0022; border-color:#f0883e; color:#ffd1a8; }
+    .callout-tip   { background:#1a3a2022; border-color:#3fb950; color:#a8e6b5; }
+    .callout-error { background:#3a001022; border-color:#f85149; color:#ffb8b4; }
+    .callout strong { color:inherit; }
+    .callout .c-icon { margin-right:.5rem; }
+
+    /* ── COMPARE GRID ── */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    .compare-grid .c-side { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.2rem; }
+    .compare-grid .c-side h6 { font-family:'Sora',sans-serif; font-weight:700; font-size:.85rem; margin-bottom:.8rem; }
+    .compare-grid .c-side.frontend h6 { color:#58a6ff; }
+    .compare-grid .c-side.backend h6 { color:#f78166; }
+    @media(max-width:600px) { .compare-grid { grid-template-columns:1fr; } }
+
+    /* ── VAR CARDS ── */
+    .var-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; margin:1rem 0; }
+    .var-card { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; }
+    .var-card .v-type { font-family:'Sora',sans-serif; font-weight:700; font-size:.8rem; color:var(--accent4); margin-bottom:.4rem; }
+    .var-card .v-name { font-family:'JetBrains Mono',monospace; font-size:.92rem; color:var(--accent); font-weight:700; margin-bottom:.4rem; }
+    .var-card .v-desc { font-size:.82rem; color:var(--text-muted); }
+
+    /* ── Q&A ── */
+    .qa-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; margin-bottom:1.2rem; overflow:hidden; }
+    .qa-q { padding:1rem 1.4rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:.8rem; transition:background .2s; }
+    .qa-q:hover { background:#58a6ff0a; }
+    .qa-q .q-num { background:#58a6ff22; color:var(--accent); font-family:'Sora',sans-serif; font-weight:700; font-size:.78rem; padding:3px 10px; border-radius:99px; min-width:2.5rem; text-align:center; flex-shrink:0; }
+    .qa-q .q-text { font-family:'Sora',sans-serif; font-weight:600; font-size:.92rem; color:#fff; flex:1; }
+    .qa-q .q-arrow { color:var(--text-muted); transition:transform .3s; font-size:.85rem; }
+    .qa-q.open .q-arrow { transform:rotate(180deg); }
+    .qa-a { display:none; padding:0 1.4rem 1.2rem; border-top:1px solid var(--border); background:#58a6ff04; }
+    .qa-a .a-label { color:var(--accent3); font-family:'Sora',sans-serif; font-weight:700; font-size:.72rem; margin:.9rem 0 .5rem; text-transform:uppercase; letter-spacing:.05em; }
+
+    /* ── BADGES ── */
+    .tag { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 10px; border-radius:99px; font-family:'Sora',sans-serif; margin:.15rem; }
+    .tag-blue   { background:#58a6ff22; color:var(--accent); border:1px solid #58a6ff44; }
+    .tag-green  { background:#3fb95022; color:var(--accent3); border:1px solid #3fb95044; }
+    .tag-red    { background:#f7816622; color:var(--accent2); border:1px solid #f7816644; }
+    .tag-purple { background:#d2a8ff22; color:var(--accent4); border:1px solid #d2a8ff44; }
+    .tag-yellow { background:#f2cc6022; color:#f2cc60; border:1px solid #f2cc6044; }
+
+    /* ── UPDATE / ERROR NOTES ── */
+    .update-note { background:#1a2a1a; border:1px solid #3fb95066; border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0; font-size:.83rem; }
+    .update-note .un-title { color:var(--accent3); font-family:'Sora',sans-serif; font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+    .error-note { background:#2a1a1a; border:1px solid #f8514966; border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0; font-size:.83rem; }
+    .error-note .un-title { color:#f85149; font-family:'Sora',sans-serif; font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
+
+    /* ── STEP BOX ── */
+    .steps { counter-reset:step; padding:0; list-style:none; margin:1rem 0; }
+    .steps li { counter-increment:step; display:flex; gap:.8rem; margin-bottom:.7rem; font-size:.88rem; }
+    .steps li::before { content:counter(step); background:var(--accent); color:#000; font-family:'Sora',sans-serif; font-weight:800; font-size:.75rem; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:.15rem; }
+
+    /* ── OPERATOR TABLE ── */
+    .op-tag { font-family:'JetBrains Mono',monospace; background:#1e2432; color:#f0883e; padding:2px 8px; border-radius:5px; font-size:.85rem; border:1px solid #30363d; }
+
+    /* ── FOOTER ── */
+    .page-footer { margin-top:4rem; padding:2rem 0; border-top:1px solid var(--border); text-align:center; color:var(--text-muted); font-size:.82rem; }
+
+    /* ── SCROLL TOP ── */
+    #scrollTop { position:fixed; bottom:1.5rem; right:1.5rem; width:42px; height:42px; background:var(--accent); color:#000; border:none; border-radius:50%; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:999; font-size:1rem; box-shadow:0 4px 16px #58a6ff44; transition:all .2s; }
+    #scrollTop:hover { transform:scale(1.1); }
+
+    /* ── TOAST ── */
+    .toast-copied { position:fixed; bottom:5rem; right:1.5rem; background:#3fb950; color:#000; font-family:'Sora',sans-serif; font-weight:700; font-size:.8rem; padding:.5rem 1.2rem; border-radius:99px; opacity:0; pointer-events:none; transition:opacity .3s; z-index:9999; }
+    .toast-copied.show { opacity:1; }
+
+    /* highlight line */
+    .hl { background:#f0883e22; display:inline-block; width:100%; border-left:3px solid #f0883e; margin-left:-3px; padding-left:3px; }
+
+    .correct-tag { background:#3fb95022; color:#3fb950; border:1px solid #3fb95044; border-radius:6px; font-size:.72rem; font-weight:700; padding:2px 9px; font-family:'Sora',sans-serif; }
+    .wrong-tag   { background:#f8514922; color:#f85149; border:1px solid #f8514944; border-radius:6px; font-size:.72rem; font-weight:700; padding:2px 9px; font-family:'Sora',sans-serif; }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-center gap-3">
+    <a href="index.html" class="brand">İnternet<span>Prog.</span></a>
+    <span class="badge-php">PHP</span>
+    <span class="badge-php" style="background:#0e4a2b;color:#3fb950;">MySQL</span>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <span class="d-none d-md-inline" style="font-size:.8rem;color:var(--text-muted);">Öğr. Gör. Merve BABAOĞLU</span>
+    <a href="test.html" class="test-btn"><i class="fa-solid fa-flask-vial me-1"></i>Sınav Testi</a>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sec-label"><i class="fa-solid fa-globe me-1"></i>Web'e Giriş</div>
+  <a href="#web-nedir" class="nav-link"><i class="fa-solid fa-earth-americas"></i>Web Nedir?</a>
+  <a href="#frontend-backend" class="nav-link"><i class="fa-solid fa-layer-group"></i>Frontend & Backend</a>
+  <a href="#internet-terimleri" class="nav-link"><i class="fa-solid fa-network-wired"></i>İnternet Terimleri</a>
+  <a href="#www-calisma" class="nav-link"><i class="fa-solid fa-arrows-spin"></i>WWW Nasıl Çalışır?</a>
+  <a href="#alan-adi" class="nav-link"><i class="fa-solid fa-at"></i>Alan Adı Uzantıları</a>
+
+  <div class="sec-label mt-2"><i class="fa-solid fa-code me-1"></i>PHP'ye Giriş</div>
+  <a href="#php-nedir" class="nav-link"><i class="fa-brands fa-php"></i>PHP Nedir?</a>
+  <a href="#xampp" class="nav-link"><i class="fa-solid fa-server"></i>XAMPP</a>
+  <a href="#php-kullanim" class="nav-link"><i class="fa-solid fa-file-code"></i>PHP Kullanım Şekli</a>
+  <a href="#php-avdezavantaj" class="nav-link"><i class="fa-solid fa-scale-balanced"></i>Avantaj / Dezavantaj</a>
+
+  <div class="sec-label mt-2"><i class="fa-solid fa-terminal me-1"></i>PHP Temelleri</div>
+  <a href="#degiskenler" class="nav-link"><i class="fa-solid fa-dollar-sign"></i>Değişkenler</a>
+  <a href="#sabitler" class="nav-link"><i class="fa-solid fa-lock"></i>Sabitler</a>
+  <a href="#echo-print" class="nav-link"><i class="fa-solid fa-print"></i>Echo & Print</a>
+
+  <div class="sec-label mt-2"><i class="fa-solid fa-calculator me-1"></i>Operatörler</div>
+  <a href="#operatorler" class="nav-link"><i class="fa-solid fa-plus-minus"></i>Tüm Operatörler</a>
+  <a href="#arttirma" class="nav-link"><i class="fa-solid fa-up-right-from-square"></i>++ / -- Operatörü</a>
+
+  <div class="sec-label mt-2"><i class="fa-solid fa-code-branch me-1"></i>Kontrol & Fonksiyon</div>
+  <a href="#if-else" class="nav-link"><i class="fa-solid fa-code-branch"></i>If / Else Yapısı</a>
+  <a href="#ternary" class="nav-link"><i class="fa-solid fa-question"></i>Ternary Operatör</a>
+  <a href="#fonksiyonlar" class="nav-link"><i class="fa-solid fa-function"></i>gettype, settype...</a>
+  <a href="#isset-empty" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i>isset & empty</a>
+
+  <div class="sec-label mt-2"><i class="fa-solid fa-circle-question me-1"></i>Soru-Cevap</div>
+  <a href="#soru-cevap" class="nav-link"><i class="fa-solid fa-question-circle"></i>Alıştırmalar</a>
+</aside>
+
+<!-- MAIN -->
+<div class="page-wrap">
+<main class="main-content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="week-tag">📅 1. Hafta — Web Programlamaya Giriş</div>
+    <h1>İnternet Programcılığı I</h1>
+    <p>PHP, MySQL, Web temelleri ve dinamik web uygulamaları geliştirme. Bu notlar ders slaytlarından derlenmiş, genişletilmiş ve örneklerle zenginleştirilmiştir.</p>
+    <div class="meta">
+      <span><i class="fa-solid fa-user-tie"></i>Öğr. Gör. Merve BABAOĞLU</span>
+      <span><i class="fa-solid fa-graduation-cap"></i>Bilgisayar Programlama</span>
+      <span><i class="fa-solid fa-university"></i>Mardin Artuklu Üniversitesi</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ 1. WEB NEDİR ═══════════════════════════ -->
+  <section id="web-nedir" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#58a6ff22;color:var(--accent)"><i class="fa-solid fa-earth-americas"></i></span>
+      Web Nedir?
+    </div>
+    <div class="s-desc">İnternet üzerindeki sayfalar ve uygulamaların genel yapısı</div>
+
+    <div class="info-card">
+      <p>Web (<strong>World Wide Web</strong>), internet üzerinden erişilebilen milyonlarca sayfa ve uygulamanın oluşturduğu devasa bir bilgi ağıdır. Web sitelerine <strong>tarayıcılar</strong> (Chrome, Firefox, Edge, Safari vb.) aracılığıyla erişilir.</p>
+      <p>Web yapısı <strong>istemci-sunucu (client-server)</strong> modeline göre çalışır:</p>
+      <ul>
+        <li><span><strong>İstemci (Client):</strong></span> Web sitesini ziyaret eden kullanıcının tarayıcısı</li>
+        <li><span><strong>Sunucu (Server):</strong></span> Web sitesinin dosyalarını barındıran ve gönderen bilgisayar</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-info">
+      <i class="fa-solid fa-circle-info c-icon"></i>
+      <strong>Örnek Akış:</strong> Kullanıcı → tarayıcıya URL yazar → sunucu isteği alır → sayfayı HTML olarak geri gönderir → tarayıcı görüntüler.
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">Akış Diyagramı</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code>Kullanıcı             Tarayıcı (Client)          DNS Sunucu           Web Sunucu
+    │                       │                           │                    │
+    │── URL yazar ──────────▶│                           │                    │
+    │                       │── alan adı sorgula ───────▶│                    │
+    │                       │◀── IP adresi döner ────────│                    │
+    │                       │── HTTP isteği ─────────────────────────────────▶│
+    │                       │◀── HTML sayfası ────────────────────────────────│
+    │◀── Sayfa görüntülenir ─│                           │                    │</code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 2. FRONTEND-BACKEND ═══════════════════ -->
+  <section id="frontend-backend" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f7816622;color:var(--accent2)"><i class="fa-solid fa-layer-group"></i></span>
+      Frontend &amp; Backend
+    </div>
+    <div class="s-desc">Bir web sitesini oluşturan iki temel katman</div>
+
+    <div class="compare-grid">
+      <div class="c-side frontend">
+        <h6><i class="fa-solid fa-desktop me-1"></i>Frontend (Ön Yüz)</h6>
+        <p style="color:var(--text-muted);font-size:.85rem;">Kullanıcının gördüğü ve etkileşim kurduğu kısımdır. <strong>Tarayıcıda</strong> çalışır.</p>
+        <div><span class="tag tag-blue">HTML</span><span class="tag tag-blue">CSS</span><span class="tag tag-blue">JavaScript</span></div>
+        <ul class="mt-2" style="font-size:.83rem;color:var(--text-muted);">
+          <li>Butonlar, formlar, menüler</li>
+          <li>Renkler, yazı tipleri, düzen</li>
+          <li>Animasyonlar ve geçişler</li>
+        </ul>
+      </div>
+      <div class="c-side backend">
+        <h6><i class="fa-solid fa-server me-1"></i>Backend (Arka Yüz)</h6>
+        <p style="color:var(--text-muted);font-size:.85rem;">Kullanıcının görmediği, <strong>sunucuda</strong> çalışan kısımdır. İş mantığı burada yürütülür.</p>
+        <div><span class="tag tag-red">PHP</span><span class="tag tag-red">Python</span><span class="tag tag-red">Java</span><span class="tag tag-red">MySQL</span></div>
+        <ul class="mt-2" style="font-size:.83rem;color:var(--text-muted);">
+          <li>Giriş sistemleri, kimlik doğrulama</li>
+          <li>Veritabanı okuma/yazma işlemleri</li>
+          <li>E-posta gönderme, dosya işleme</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table class="table table-borderless mb-0">
+        <thead><tr><th>Özellik</th><th>Frontend</th><th>Backend</th></tr></thead>
+        <tbody>
+          <tr><td>Kullanıcı görebilir mi?</td><td><span class="tag tag-green">Evet</span></td><td><span class="tag tag-red">Hayır</span></td></tr>
+          <tr><td>Nerede çalışır?</td><td>Tarayıcıda</td><td>Sunucuda</td></tr>
+          <tr><td>Diller</td><td>HTML, CSS, JS</td><td>PHP, Python, Java…</td></tr>
+          <tr><td>Odak</td><td>Tasarım &amp; Kullanıcı Deneyimi</td><td>Mantık &amp; Veri</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 3. İNTERNET TERİMLERİ ════════════════ -->
+  <section id="internet-terimleri" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#d2a8ff22;color:var(--accent4)"><i class="fa-solid fa-network-wired"></i></span>
+      İnternet Terimleri
+    </div>
+    <div class="s-desc">Web dünyasında sıkça karşılaşılan kavramlar ve açıklamaları</div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-blue">İnternet</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0">TCP/IP tabanlı, herkese açık dev bir ağdır. Kimseye ait değildir ve kimse tarafından merkezi olarak kontrol edilemez. Milyarlarca cihazı birbirine bağlar.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-purple">TCP/IP</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0"><em>Transmission Control Protocol / Internet Protocol.</em> Ağ ortamında bilgisayarların birbiriyle iletişimini sağlayan protokol ailesidir. 1970'lerde ABD Savunma Bakanlığı tarafından geliştirilmiştir.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-red">İntranet</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0">Bir şirketin <strong>kendi iç ağındaki</strong> bilgisayarlar arasındaki iletişim ortamıdır. İnternet'in özel (kapalı) bir versiyonu olarak düşünülebilir. Sadece yetkili kullanıcılar erişebilir.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-yellow">World Wide Web</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0">Bir web tarayıcısı kullanılarak görüntülenebilen <strong>İnternet'in görsel/grafiksel yüzüdür</strong>. Birbirine bağlı web sayfalarından oluşur. WWW = İnternet değildir; İnternet üzerinde çalışan bir <em>hizmettir</em>.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-blue">Web Page / Web Sayfası</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0">İnternet üzerinde görüntülenebilen her dosya bir web sayfasıdır. <strong>HTML</strong> (HyperText Markup Language) adı verilen bir işaretleme dili ile yazılır.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-green">Web Browser / Tarayıcı</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0">Web sayfalarını yükleyip görüntüleyen programdır. <strong>Chrome, Firefox, Edge, Safari, Opera</strong> en popüler tarayıcılardır.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-purple">FTP</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0"><em>File Transfer Protocol.</em> İnternet üzerinden dosya aktarımını sağlayan protokoldür. FileZilla, WinSCP gibi programlarla kullanılır. Sunucuya dosya yüklemek/indirmek için kullanılır.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-yellow">DNS</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0"><em>Domain Name System / Alan Adı Sistemi.</em> "<code>artuklu.edu.tr</code>" gibi alan adlarının hangi IP adresine karşılık geldiğini yöneten <strong>global sistem</strong>dir. İnternet'in "telefon rehberi" gibi çalışır. Bu sistem içinde çalışan sunuculara <em>DNS Server (Name Server)</em> denir.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-red">Web Server / Sunucu</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0">HTML sayfalarını ve diğer dosyaları tarayıcılara gönderen, <strong>sunucu makinelerde çalışan</strong> bir yazılımdır. Örnek: <strong>Apache, Nginx, IIS.</strong></p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card h-100">
+          <h5><span class="tag tag-blue">URL</span></h5>
+          <p style="color:var(--text-muted);font-size:.87rem;margin:0"><em>Uniform Resource Locator.</em> İnternet üzerindeki adreslerin genel adıdır. Örnek: <code style="color:var(--accent)">https://www.artuklu.edu.tr/</code></p>
+          <div class="mt-2" style="font-size:.8rem;color:var(--text-muted);">
+            <code style="color:#f0883e">https</code> + <code style="color:#3fb950">://</code> + <code style="color:#79c0ff">www.artuklu.edu.tr</code> + <code style="color:#d2a8ff">/sayfa</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 4. WWW NASIL ÇALIŞIR ═════════════════ -->
+  <section id="www-calisma" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#3fb95022;color:var(--accent3)"><i class="fa-solid fa-arrows-spin"></i></span>
+      WWW Nasıl Çalışır?
+    </div>
+    <div class="s-desc">Bir web sayfasına erişim adımları</div>
+
+    <ol class="steps">
+      <li>Kullanıcı, tarayıcı adres çubuğuna bir URL yazar veya bir linke tıklar.</li>
+      <li>Tarayıcı, <strong>DNS sunucusuna</strong> bağlanarak istenen alan adının IP adresini sorgular.</li>
+      <li>DNS sunucusu IP adresini tarayıcıya döndürür.</li>
+      <li>Tarayıcı, aldığı IP adresine <strong>HTTP/HTTPS isteği</strong> gönderir.</li>
+      <li><strong>Web sunucusu</strong> bu isteği alır, sayfayı hazırlar ve HTTP üzerinden tarayıcıya gönderir.</li>
+      <li>Tarayıcı gelen HTML, CSS ve JS kodlarını yorumlayarak sayfayı <strong>görsel olarak</strong> kullanıcıya gösterir.</li>
+    </ol>
+
+    <div class="callout callout-tip">
+      <i class="fa-solid fa-lightbulb c-icon"></i>
+      <strong>Önemli Not:</strong> Kullanıcı, PHP gibi sunucu taraflı dillerin kaynak kodunu <em>asla göremez</em>. Sunucu PHP'yi çalıştırır, yalnızca <strong>çıktı olan HTML'i</strong> tarayıcıya gönderir.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 5. ALAN ADI ══════════════════════════ -->
+  <section id="alan-adi" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f2cc6022;color:#f2cc60"><i class="fa-solid fa-at"></i></span>
+      Alan Adı Uzantıları
+    </div>
+    <div class="s-desc">Domain uzantılarının anlamları</div>
+
+    <div class="row g-2">
+      <div class="col-6 col-md-4 col-lg-3" v-for="x in domains">
+        <div class="info-card text-center p-3">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--accent);font-weight:700;">.com</div>
+          <div style="font-size:.78rem;color:var(--text-muted);">commercial (ticari)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-card mt-2">
+      <table class="table table-borderless mb-0">
+        <thead><tr><th>Uzantı</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+        <tbody>
+          <tr><td><code class="op-tag">.com</code></td><td>Commercial (Ticari)</td><td>google.com</td></tr>
+          <tr><td><code class="op-tag">.gov</code></td><td>Government (Devlet)</td><td>turkiye.gov.tr</td></tr>
+          <tr><td><code class="op-tag">.org</code></td><td>Organization (Kuruluş)</td><td>wikipedia.org</td></tr>
+          <tr><td><code class="op-tag">.edu</code></td><td>Education (Eğitim)</td><td>artuklu.edu.tr</td></tr>
+          <tr><td><code class="op-tag">.net</code></td><td>Network (Ağ)</td><td>speedtest.net</td></tr>
+          <tr><td><code class="op-tag">.k12</code></td><td>Lise (K–12)</td><td>okullar.k12.tr</td></tr>
+          <tr><td><code class="op-tag">.k8</code></td><td>İlköğretim</td><td>ilkokul.k8.tr</td></tr>
+          <tr><td><code class="op-tag">.pol</code></td><td>Polis</td><td>iem.pol.tr</td></tr>
+          <tr><td><code class="op-tag">.info</code></td><td>Information (Bilgi)</td><td>whois.info</td></tr>
+          <tr><td><code class="op-tag">.tr</code></td><td>Türkiye ülke kodu</td><td>artuklu.edu.tr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 6. PHP NEDİR ════════════════════════ -->
+  <section id="php-nedir" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#7c3aed22;color:#a78bfa"><i class="fa-brands fa-php"></i></span>
+      PHP Nedir?
+    </div>
+    <div class="s-desc">Sunucu taraflı web programlama dili</div>
+
+    <div class="info-card">
+      <p>PHP (<em>PHP: Hypertext Preprocessor</em>), <strong>sunucu taraflı (server-side)</strong> bir web programlama dilidir. HTML içine gömülerek kullanılabilir ve dinamik web sayfaları oluşturmak için tasarlanmıştır.</p>
+      <div class="row g-2 mt-1">
+        <div class="col-sm-6"><span class="tag tag-green"><i class="fa-solid fa-check me-1"></i>Açık kaynak &amp; Ücretsiz</span></div>
+        <div class="col-sm-6"><span class="tag tag-green"><i class="fa-solid fa-check me-1"></i>HTML ile birlikte kullanılır</span></div>
+        <div class="col-sm-6"><span class="tag tag-green"><i class="fa-solid fa-check me-1"></i>Sunucuda çalışır</span></div>
+        <div class="col-sm-6"><span class="tag tag-green"><i class="fa-solid fa-check me-1"></i>MySQL ile uyumlu</span></div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <i class="fa-solid fa-triangle-exclamation c-icon"></i>
+      <strong>Kritik Bilgi:</strong> PHP kodları kullanıcının tarayıcısına <em>gönderilmez</em>. Sunucu PHP'yi çalıştırır, yalnızca üretilen HTML çıktısı tarayıcıya ulaşır. Tarayıcıda "Kaynağı Görüntüle" desen PHP kodları görünmez!
+    </div>
+
+    <h6 class="mt-3" style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;">PHP Nerelerde Kullanılır?</h6>
+    <div class="row g-2">
+      <div class="col-md-4"><div class="info-card p-3 text-center"><i class="fa-solid fa-cart-shopping" style="color:#58a6ff;font-size:1.4rem;margin-bottom:.5rem;display:block"></i><div style="font-size:.82rem;font-weight:700;">E-Ticaret Siteleri</div><div style="font-size:.75rem;color:var(--text-muted);">Trendyol, Amazon altyapısı</div></div></div>
+      <div class="col-md-4"><div class="info-card p-3 text-center"><i class="fa-solid fa-blog" style="color:#f78166;font-size:1.4rem;margin-bottom:.5rem;display:block"></i><div style="font-size:.82rem;font-weight:700;">Blog / CMS</div><div style="font-size:.75rem;color:var(--text-muted);">WordPress, Joomla, Drupal</div></div></div>
+      <div class="col-md-4"><div class="info-card p-3 text-center"><i class="fa-solid fa-right-to-bracket" style="color:#3fb950;font-size:1.4rem;margin-bottom:.5rem;display:block"></i><div style="font-size:.82rem;font-weight:700;">Login Sistemleri</div><div style="font-size:.75rem;color:var(--text-muted);">Üyelik, kimlik doğrulama</div></div></div>
+      <div class="col-md-4"><div class="info-card p-3 text-center"><i class="fa-solid fa-database" style="color:#d2a8ff;font-size:1.4rem;margin-bottom:.5rem;display:block"></i><div style="font-size:.82rem;font-weight:700;">Veritabanı İşlemleri</div><div style="font-size:.75rem;color:var(--text-muted);">MySQL ile CRUD</div></div></div>
+      <div class="col-md-4"><div class="info-card p-3 text-center"><i class="fa-solid fa-envelope" style="color:#f0883e;font-size:1.4rem;margin-bottom:.5rem;display:block"></i><div style="font-size:.82rem;font-weight:700;">Form İşlemleri</div><div style="font-size:.75rem;color:var(--text-muted);">İletişim, kayıt formları</div></div></div>
+      <div class="col-md-4"><div class="info-card p-3 text-center"><i class="fa-solid fa-building-columns" style="color:#58a6ff;font-size:1.4rem;margin-bottom:.5rem;display:block"></i><div style="font-size:.82rem;font-weight:700;">Bankacılık Sistemleri</div><div style="font-size:.75rem;color:var(--text-muted);">İnternet bankacılığı</div></div></div>
+    </div>
+
+    <div class="callout callout-tip mt-3">
+      <i class="fa-solid fa-star c-icon"></i>
+      <strong>Biliyor muydun?</strong> Facebook, Wikipedia ve WordPress — dünyanın en popüler web platformları — PHP ile geliştirilmiştir.
+    </div>
+
+    <h6 class="mt-3" style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;">PHP – MySQL İlişkisi</h6>
+    <div class="info-card">
+      <p style="margin:0">PHP ve MySQL birbirini tamamlayan bir ikilidir:</p>
+      <ul style="margin-top:.5rem">
+        <li><span><strong>PHP</strong></span> → İşlemleri yapar, mantığı yönetir</li>
+        <li><span><strong>MySQL</strong></span> → Verileri saklar, organize eder</li>
+      </ul>
+      <p>PHP, MySQL ile haberleşerek <strong>veri ekler</strong>, <strong>veri siler</strong>, <strong>veri günceller</strong> ve <strong>veri listeler</strong>.</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="lang-badge">Örnek Senaryo</span></div>
+        <pre><code><span class="php-cmt">// Kullanıcı login formuna bilgilerini girer</span>
+<span class="php-cmt">// PHP bu bilgileri alır</span>
+<span class="php-tag">&lt;?php</span>
+  <span class="php-var">$kullanici</span> <span class="php-op">=</span> <span class="php-str">"islam"</span>;   <span class="php-cmt">// Formdan gelen kullanıcı adı</span>
+  <span class="php-var">$sifre</span>    <span class="php-op">=</span> <span class="php-str">"1234"</span>;    <span class="php-cmt">// Formdan gelen şifre</span>
+
+  <span class="php-cmt">// MySQL veritabanında bu kullanıcıyı ara</span>
+  <span class="php-kw">// SELECT * FROM kullanicilar WHERE ad='islam' AND sifre='1234'</span>
+  <span class="php-cmt">// Bulunursa → giriş başarılı; bulunmazsa → hatalı giriş</span>
+<span class="php-tag">?&gt;</span></code></pre>
+      </div>
+    </div>
+
+    <h6 class="mt-3" style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;">PHP Nasıl Çalışır?</h6>
+    <ol class="steps">
+      <li>Kullanıcı tarayıcıya <code>.php</code> uzantılı bir sayfanın adresini yazar.</li>
+      <li>Web sunucusu gelen isteği alır ve sayfanın <code>.php</code> uzantılı olduğunu fark eder.</li>
+      <li>Sunucu dosyayı <strong>PHP yorumlayıcısına</strong> (interpreter) iletir.</li>
+      <li>PHP yorumlayıcısı kodu çalıştırır ve HTML çıktısı üretir.</li>
+      <li>Bu HTML çıktısı web sunucusu aracılığıyla kullanıcının tarayıcısına gönderilir.</li>
+      <li>Tarayıcı yalnızca HTML görür, PHP kodu <strong>hiç görünmez</strong>.</li>
+    </ol>
+  </section>
+
+  <!-- ═══════════════════════════════ 7. XAMPP ════════════════════════════ -->
+  <section id="xampp" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f0883e22;color:#f0883e"><i class="fa-solid fa-server"></i></span>
+      XAMPP Nedir?
+    </div>
+    <div class="s-desc">Bilgisayarınıza yerel web sunucusu kurmak için kullanılan paket</div>
+
+    <div class="info-card">
+      <p>XAMPP (<strong>X</strong>=Cross-platform, <strong>A</strong>=Apache, <strong>M</strong>=MariaDB, <strong>P</strong>=PHP, <strong>P</strong>=Perl), bilgisayarınıza <strong>yerel (local) web sunucusu</strong> kurmanızı sağlayan ücretsiz bir pakettir. İnternete bağlanmadan kendi bilgisayarınızda PHP ve veritabanı projelerini test edebilirsiniz.</p>
+      <p><strong>XAMPP içindekiler:</strong></p>
+      <div class="row g-2 mt-1">
+        <div class="col-6 col-md-3"><div class="info-card p-3 text-center" style="border-color:#f0883e44"><i class="fa-solid fa-feather" style="color:#f0883e;font-size:1.3rem;display:block;margin-bottom:.4rem"></i><strong style="font-size:.85rem">Apache</strong><div style="font-size:.73rem;color:var(--text-muted)">Web Sunucu</div></div></div>
+        <div class="col-6 col-md-3"><div class="info-card p-3 text-center" style="border-color:#7c3aed44"><i class="fa-brands fa-php" style="color:#a78bfa;font-size:1.3rem;display:block;margin-bottom:.4rem"></i><strong style="font-size:.85rem">PHP</strong><div style="font-size:.73rem;color:var(--text-muted)">Yorumlayıcı</div></div></div>
+        <div class="col-6 col-md-3"><div class="info-card p-3 text-center" style="border-color:#3fb95044"><i class="fa-solid fa-database" style="color:#3fb950;font-size:1.3rem;display:block;margin-bottom:.4rem"></i><strong style="font-size:.85rem">MariaDB</strong><div style="font-size:.73rem;color:var(--text-muted)">Veritabanı (MySQL uyumlu)</div></div></div>
+        <div class="col-6 col-md-3"><div class="info-card p-3 text-center" style="border-color:#58a6ff44"><i class="fa-solid fa-table" style="color:#58a6ff;font-size:1.3rem;display:block;margin-bottom:.4rem"></i><strong style="font-size:.85rem">phpMyAdmin</strong><div style="font-size:.73rem;color:var(--text-muted)">DB Arayüzü</div></div></div>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <i class="fa-solid fa-circle-info c-icon"></i>
+      Windows, macOS ve Linux'ta çalışır. Kuruluş sonrası <code>http://localhost/</code> adresiyle yerel projelerinize ulaşırsınız. PHP dosyalarınızı <code>C:/xampp/htdocs/</code> klasörüne koyun.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 8. PHP KULLANIM ════════════════════ -->
+  <section id="php-kullanim" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#58a6ff22;color:var(--accent)"><i class="fa-solid fa-file-code"></i></span>
+      PHP Kullanım Şekli
+    </div>
+    <div class="s-desc">PHP kodu HTML içine nasıl gömülür?</div>
+
+    <div class="info-card">
+      <p>PHP kodları HTML dosyası içine açılış ve kapanış etiketleri arasına yazılır. Birden fazla kullanım şekli vardır:</p>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP Kullanım Stilleri</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-cmt">// ✅ Standart Stil (Her zaman bu kullanılır!)</span>
+<span class="php-tag">&lt;?php</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Merhaba Dünya"</span>;
+<span class="php-tag">?&gt;</span>
+
+<span class="php-cmt">// ⚠️ Kısa Stil (php.ini'de short_open_tag = On olmalı)</span>
+<span class="php-tag">&lt;?</span> <span class="php-kw">echo</span> <span class="php-str">"Merhaba"</span>; <span class="php-tag">?&gt;</span>
+
+<span class="php-cmt">// ❌ Script Stil (PHP 7.0'da KALDIRILDI — Kullanmayın!)</span>
+&lt;script language='php'&gt; echo "Merhaba"; &lt;/script&gt;
+
+<span class="php-cmt">// ❌ ASP Stil (PHP 7.0'da KALDIRILDI — Kullanmayın!)</span>
+&lt;% echo "Merhaba"; %&gt;</code></pre>
+    </div>
+
+    <div class="error-note">
+      <div class="un-title">⚠️ Güncelleme / Hata Düzeltmesi</div>
+      Slayttaki <code>&lt;script language='php'&gt;</code> ve <code>&lt;% %&gt;</code> (ASP stili) kullanımları <strong>PHP 7.0 (2015) ile tamamen kaldırılmıştır</strong>. Bu söz dizimleri artık çalışmaz ve hata verir! Günümüzde (PHP 8.x) yalnızca <code>&lt;?php ?&gt;</code> kullanılmalıdır.
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP 8.x — İlk PHP Dosyası</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="tr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;İlk PHP Sayfam&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <span class="php-tag">&lt;?php</span>
+        <span class="php-var">$ad</span>    <span class="php-op">=</span> <span class="php-str">"İslam"</span>;
+        <span class="php-var">$soyad</span> <span class="php-op">=</span> <span class="php-str">"Ergün"</span>;
+        <span class="php-kw">echo</span> <span class="php-str">"Merhaba, "</span> <span class="php-op">.</span> <span class="php-var">$ad</span> <span class="php-op">.</span> <span class="php-str">" "</span> <span class="php-op">.</span> <span class="php-var">$soyad</span> <span class="php-op">.</span> <span class="php-str">"!"</span>;
+    <span class="php-tag">?&gt;</span>
+    <span class="php-cmt">&lt;!-- Çıktı: Merhaba, İslam Ergün! --&gt;</span>
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 9. AVANTAJ / DEZAVANTAJ ════════════ -->
+  <section id="php-avdezavantaj" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#3fb95022;color:var(--accent3)"><i class="fa-solid fa-scale-balanced"></i></span>
+      PHP Avantajları &amp; Dezavantajları
+    </div>
+    <div class="s-desc">PHP'nin güçlü ve zayıf yönleri</div>
+
+    <div class="compare-grid">
+      <div class="c-side frontend">
+        <h6><i class="fa-solid fa-thumbs-up me-1"></i>Avantajları</h6>
+        <ul style="font-size:.84rem;color:var(--text-muted);padding-left:1.1rem;margin:0">
+          <li>Hızlı çalışan bir dildir</li>
+          <li>Öğrenmesi kolaydır</li>
+          <li>Rahat ve hızlı kodlanabilir</li>
+          <li>Açık kaynak kodlu ve <strong>ücretsiz</strong></li>
+          <li>Apache, IIS, Nginx ile çalışır</li>
+          <li>Tüm veritabanlarıyla uyumlu (MySQL en iyi)</li>
+          <li>Windows, Linux, Unix'te çalışır</li>
+          <li>C/C++ bilenler kolayca öğrenir</li>
+          <li>Dev bir topluluk desteği vardır</li>
+        </ul>
+      </div>
+      <div class="c-side backend">
+        <h6><i class="fa-solid fa-thumbs-down me-1"></i>Dezavantajları</h6>
+        <ul style="font-size:.84rem;color:var(--text-muted);padding-left:1.1rem;margin:0">
+          <li>Hata denetimi (debugging) zordur</li>
+          <li>Büyük projelerde geri dönüş süresi uzayabilir</li>
+          <li>Nesne yönelimli programlama diğer dillere göre daha zayıf (eskiden)</li>
+          <li>Güvenlik hataları dikkat gerektiren konulardandır</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="update-note">
+      <div class="un-title">📢 Güncel Bilgi (PHP 8.x)</div>
+      PHP 8.0+ sürümleriyle <strong>JIT (Just-In-Time) derleyici</strong> eklendi ve performans büyük ölçüde arttı. Ayrıca PHP 8.x artık çok daha güçlü nesne yönelimli özellikler sunmaktadır. PHP hâlâ dünya genelinde web sunucularının büyük çoğunluğunda kullanılmaktadır.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 10. DEĞİŞKENLER ════════════════════ -->
+  <section id="degiskenler" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#58a6ff22;color:var(--accent)"><i class="fa-solid fa-dollar-sign"></i></span>
+      PHP'de Değişkenler
+    </div>
+    <div class="s-desc">Verileri geçici olarak saklamak için kullanılan isimlendirilmiş bellek alanları</div>
+
+    <div class="info-card">
+      <h5>Değişken Tanımlama Kuralları</h5>
+      <ul>
+        <li><span>Değişken isminin önüne <strong>$ işareti</strong> konulur: <code>$isim</code></span></li>
+        <li><span>Türkçe karakter <strong>kullanılamaz</strong> (ç, ğ, ü, ş, ı, İ)</span></li>
+        <li><span>Değişken ismi <strong>harf</strong> veya <strong>_ (alt çizgi)</strong> ile başlayabilir</span></li>
+        <li><span>İçinde rakam bulunabilir ama <strong>rakamla başlayamaz</strong></span></li>
+        <li><span><strong>_ dışında</strong> özel karakter (?, %, @...) kullanılamaz</span></li>
+        <li><span>Büyük-küçük harf duyarlıdır: <code>$toplam</code> ≠ <code>$Toplam</code></span></li>
+        <li><span>Değişken adında <strong>boşluk olmaz</strong></span></li>
+      </ul>
+    </div>
+
+    <div class="compare-grid">
+      <div class="c-side frontend">
+        <h6><i class="fa-solid fa-check-circle me-1"></i>✅ Doğru Tanımlamalar</h6>
+        <div class="code-wrap" style="margin:0">
+          <pre style="padding:.8rem 1rem"><code><span class="php-var">$deger</span>    <span class="php-op">=</span> <span class="php-num">2</span>;
+<span class="php-var">$deger_2</span>  <span class="php-op">=</span> <span class="php-str">"GOP"</span>;
+<span class="php-var">$Deger21</span>  <span class="php-op">=</span> <span class="php-num">5.55</span>;
+<span class="php-var">$_gizli</span>   <span class="php-op">=</span> <span class="php-str">"şifre"</span>;
+<span class="php-var">$ad_soyad</span> <span class="php-op">=</span> <span class="php-str">"Ali Veli"</span>;</code></pre>
+        </div>
+      </div>
+      <div class="c-side backend">
+        <h6><i class="fa-solid fa-x-circle me-1"></i>❌ Yanlış Tanımlamalar</h6>
+        <div class="code-wrap" style="margin:0">
+          <pre style="padding:.8rem 1rem"><code><span class="php-cmt">// Rakamla başlıyor:</span>
+<span class="php-var">$2deger</span>  <span class="php-op">=</span> <span class="php-num">256</span>;
+<span class="php-var">$1sayi</span>   <span class="php-op">=</span> <span class="php-num">123</span>;
+
+<span class="php-cmt">// Özel karakter içeriyor:</span>
+<span class="php-var">$deger?</span>  <span class="php-op">=</span> <span class="php-str">'Mardin'</span>;
+<span class="php-var">$isim%</span>   <span class="php-op">=</span> <span class="php-str">"hasan"</span>;
+
+<span class="php-cmt">// Türkçe karakter:</span>
+<span class="php-var">$değer</span>   <span class="php-op">=</span> <span class="php-num">2500</span>;
+<span class="php-var">$maaş</span>    <span class="php-op">=</span> <span class="php-num">100</span>;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <h6 class="mt-4" style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;">Değişken Tipleri</h6>
+    <div class="var-grid">
+      <div class="var-card">
+        <div class="v-type">Integer (Tam Sayı)</div>
+        <div class="v-name">$sayi = 42;</div>
+        <div class="v-desc">Ondalık kısmı olmayan pozitif ya da negatif sayılar. Örn: 5, -20, 2599</div>
+      </div>
+      <div class="var-card">
+        <div class="v-type">Float / Real (Ondalık)</div>
+        <div class="v-name">$fiyat = 29.99;</div>
+        <div class="v-desc">Ondalık kısmı bulunan sayılar. Nokta (.) ile ayrılır. Örn: 3.14, -125.4</div>
+      </div>
+      <div class="var-card">
+        <div class="v-type">String (Metin)</div>
+        <div class="v-name">$ad = "İslam";</div>
+        <div class="v-desc">Karakterlerden oluşan değerler. Tek ' ' veya çift " " tırnak kullanılır.</div>
+      </div>
+      <div class="var-card">
+        <div class="v-type">Boolean (Mantıksal)</div>
+        <div class="v-name">$durum = true;</div>
+        <div class="v-desc">Sadece iki değer alır: <code>true</code> (doğru) veya <code>false</code> (yanlış).</div>
+      </div>
+      <div class="var-card">
+        <div class="v-type">Array (Dizi)</div>
+        <div class="v-name">$gunler[0]</div>
+        <div class="v-desc">Bir değişkende birden fazla bilgi tutar. İndeks numarası sıfırdan başlar.</div>
+      </div>
+      <div class="var-card">
+        <div class="v-type">Null (Boş)</div>
+        <div class="v-name">$bos = null;</div>
+        <div class="v-desc">Değeri olmayan, boş değişkendir. isset() ile kontrol edilir.</div>
+      </div>
+    </div>
+
+    <h6 class="mt-3" style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;">Dizi (Array) Örneği</h6>
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-cmt">// Haftanın günleri dizisi</span>
+  <span class="php-var">$gun</span>[<span class="php-num">0</span>] <span class="php-op">=</span> <span class="php-str">"Pazartesi"</span>;
+  <span class="php-var">$gun</span>[<span class="php-num">1</span>] <span class="php-op">=</span> <span class="php-str">"Salı"</span>;
+  <span class="php-var">$gun</span>[<span class="php-num">2</span>] <span class="php-op">=</span> <span class="php-str">"Çarşamba"</span>;
+  <span class="php-var">$gun</span>[<span class="php-num">3</span>] <span class="php-op">=</span> <span class="php-str">"Perşembe"</span>;
+  <span class="php-var">$gun</span>[<span class="php-num">4</span>] <span class="php-op">=</span> <span class="php-str">"Cuma"</span>;
+
+  <span class="php-kw">echo</span> <span class="php-var">$gun</span>[<span class="php-num">0</span>]; <span class="php-cmt">// Çıktı: Pazartesi</span>
+  <span class="php-kw">echo</span> <span class="php-var">$gun</span>[<span class="php-num">4</span>]; <span class="php-cmt">// Çıktı: Cuma</span>
+
+  <span class="php-cmt">// Daha kısa yol — array() fonksiyonu ile:</span>
+  <span class="php-var">$renkler</span> <span class="php-op">=</span> <span class="php-fn">array</span>(<span class="php-str">"Kırmızı"</span>, <span class="php-str">"Mavi"</span>, <span class="php-str">"Yeşil"</span>);
+  <span class="php-kw">echo</span> <span class="php-var">$renkler</span>[<span class="php-num">1</span>]; <span class="php-cmt">// Çıktı: Mavi</span>
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 11. SABİTLER ════════════════════════ -->
+  <section id="sabitler" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f2cc6022;color:#f2cc60"><i class="fa-solid fa-lock"></i></span>
+      Sabitler (Constants)
+    </div>
+    <div class="s-desc">Program boyunca değişmeyen değerler</div>
+
+    <div class="info-card">
+      <p>Sabitler, program çalıştığı süre boyunca değeri <strong>hiç değişmeyecek</strong> verileri tutmak için kullanılır. PHP'de sabit tanımlamak için <code>define()</code> fonksiyonu kullanılır.</p>
+      <p><strong>Değişkenlerden farkları:</strong></p>
+      <ul>
+        <li><span>Sabitlerde <code>$</code> işareti kullanılmaz</span></li>
+        <li><span>Bir kez tanımlandıktan sonra değeri değiştirilemez</span></li>
+        <li><span>Genellikle <strong>büyük harf</strong> ile isimlendirilir (kural değil, gelenek)</span></li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — Sabit Kullanımı</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-cmt">// Sözdizimi: define("SABİT_ADI", değer);</span>
+  <span class="php-fn">define</span>(<span class="php-str">"PI"</span>, <span class="php-num">3.14159</span>);
+  <span class="php-fn">define</span>(<span class="php-str">"OKUL_ADI"</span>, <span class="php-str">"Mardin Artuklu Üniversitesi"</span>);
+  <span class="php-fn">define</span>(<span class="php-str">"MAX_PUAN"</span>, <span class="php-num">100</span>);
+
+  <span class="php-kw">echo</span> PI;        <span class="php-cmt">// Çıktı: 3.14159</span>
+  <span class="php-kw">echo</span> OKUL_ADI;  <span class="php-cmt">// Çıktı: Mardin Artuklu Üniversitesi</span>
+
+  <span class="php-cmt">// PHP 7+ ile const anahtar kelimesi de kullanılabilir:</span>
+  <span class="php-kw">const</span> <span class="php-var">KDV_ORANI</span> <span class="php-op">=</span> <span class="php-num">0.20</span>;
+  <span class="php-kw">echo</span> KDV_ORANI; <span class="php-cmt">// Çıktı: 0.2</span>
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 12. ECHO & PRINT ════════════════════ -->
+  <section id="echo-print" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#3fb95022;color:var(--accent3)"><i class="fa-solid fa-print"></i></span>
+      Echo &amp; Print
+    </div>
+    <div class="s-desc">Ekrana bilgi yazdırmak için kullanılan iki temel dil yapısı (language construct) — fonksiyon değildir</div>
+
+    <div class="compare-grid">
+      <div class="c-side frontend">
+        <h6>echo</h6>
+        <ul style="font-size:.83rem;color:var(--text-muted);padding-left:1rem;margin:0">
+          <li>Birden fazla parametre alabilir</li>
+          <li>Herhangi bir değer döndürmez</li>
+          <li>Genellikle daha hızlıdır</li>
+          <li>En çok kullanılan yöntemdir</li>
+        </ul>
+      </div>
+      <div class="c-side backend">
+        <h6>print</h6>
+        <ul style="font-size:.83rem;color:var(--text-muted);padding-left:1rem;margin:0">
+          <li>Sadece <strong>tek parametre</strong> alır</li>
+          <li>Her zaman <strong>1 değerini döndürür</strong></li>
+          <li>echo'ya çok benzer</li>
+          <li>Nadiren tercih edilir</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — echo & print Örnekleri</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-cmt">// echo — parantezli ve parantezsiz kullanım</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Merhaba Dünya"</span>;
+  <span class="php-kw">echo</span>(<span class="php-str">"Merhaba Dünya"</span>);
+
+  <span class="php-cmt">// Değişken ile kullanım:</span>
+  <span class="php-var">$sehir</span> <span class="php-op">=</span> <span class="php-str">"Mardin"</span>;
+  <span class="php-kw">echo</span> <span class="php-str">"Şehir: "</span> <span class="php-op">.</span> <span class="php-var">$sehir</span>;  <span class="php-cmt">// Çıktı: Şehir: Mardin</span>
+
+  <span class="php-cmt">// Çift tırnak içinde değişken doğrudan kullanılabilir:</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Şehir: <span class="php-var">$sehir</span>"</span>;     <span class="php-cmt">// Çıktı: Şehir: Mardin</span>
+
+  <span class="php-cmt">// HTML ile birlikte:</span>
+  <span class="php-kw">echo</span> <span class="php-str">"&lt;h1&gt;Hoş Geldiniz&lt;/h1&gt;"</span>;
+  <span class="php-kw">echo</span> <span class="php-str">"&lt;p style='color:red'&gt;PHP Öğreniyorum!&lt;/p&gt;"</span>;
+
+  <span class="php-cmt">// print kullanımı:</span>
+  <span class="php-kw">print</span> <span class="php-str">"Merhaba!"</span>;
+  <span class="php-kw">print</span>(<span class="php-str">"Merhaba!"</span>);
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 13. OPERATÖRLER ════════════════════ -->
+  <section id="operatorler" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f78166 22;color:var(--accent2)"><i class="fa-solid fa-plus-minus"></i></span>
+      Operatörler
+    </div>
+    <div class="s-desc">Değişkenler üzerinde işlem yapmamızı sağlayan özel karakterler</div>
+
+    <!-- Atama -->
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.2rem;">1. Atama Operatörü (<code class="op-tag">=</code>)</h6>
+    <div class="info-card">
+      <p>Bir değişkene değer atamak için kullanılır. <code>=</code> işareti "eşittir" değil, <strong>"ata"</strong> anlamına gelir.</p>
+      <div class="code-wrap" style="margin:0">
+        <pre><code><span class="php-var">$isim</span> <span class="php-op">=</span> <span class="php-str">"İslam"</span>;  <span class="php-cmt">// $isim değişkenine "İslam" ata</span>
+<span class="php-var">$sayi</span> <span class="php-op">=</span> <span class="php-num">249</span>;      <span class="php-cmt">// $sayi değişkenine 249 ata</span>
+<span class="php-var">$pi</span>   <span class="php-op">=</span> <span class="php-num">3.14</span>;     <span class="php-cmt">// $pi değişkenine 3.14 ata</span></code></pre>
+      </div>
+    </div>
+
+    <!-- Aritmetik -->
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">2. Aritmetik Operatörler</h6>
+    <div class="table-card">
+      <table class="table mb-0">
+        <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Sonuç</th></tr></thead>
+        <tbody>
+          <tr><td><code class="op-tag">+</code></td><td>Toplama</td><td><code>5 + 3</code></td><td><code>8</code></td></tr>
+          <tr><td><code class="op-tag">-</code></td><td>Çıkarma</td><td><code>10 - 4</code></td><td><code>6</code></td></tr>
+          <tr><td><code class="op-tag">*</code></td><td>Çarpma</td><td><code>4 * 3</code></td><td><code>12</code></td></tr>
+          <tr><td><code class="op-tag">/</code></td><td>Bölme</td><td><code>15 / 3</code></td><td><code>5</code></td></tr>
+          <tr><td><code class="op-tag">%</code></td><td>Mod (Kalan)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+          <tr><td><code class="op-tag">**</code></td><td>Üs Alma (PHP 5.6+)</td><td><code>2 ** 8</code></td><td><code>256</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — Aritmetik Örnek</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$a</span> <span class="php-op">=</span> <span class="php-num">10</span>;
+  <span class="php-var">$b</span> <span class="php-op">=</span> <span class="php-num">3</span>;
+
+  <span class="php-kw">echo</span> <span class="php-str">"Toplam: "</span>    <span class="php-op">.</span> (<span class="php-var">$a</span> <span class="php-op">+</span> <span class="php-var">$b</span>) <span class="php-op">.</span> <span class="php-str">"&lt;br&gt;"</span>;  <span class="php-cmt">// 13</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Fark: "</span>      <span class="php-op">.</span> (<span class="php-var">$a</span> <span class="php-op">-</span> <span class="php-var">$b</span>) <span class="php-op">.</span> <span class="php-str">"&lt;br&gt;"</span>;  <span class="php-cmt">// 7</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Çarpım: "</span>    <span class="php-op">.</span> (<span class="php-var">$a</span> <span class="php-op">*</span> <span class="php-var">$b</span>) <span class="php-op">.</span> <span class="php-str">"&lt;br&gt;"</span>;  <span class="php-cmt">// 30</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Bölüm: "</span>     <span class="php-op">.</span> (<span class="php-var">$a</span> <span class="php-op">/</span> <span class="php-var">$b</span>) <span class="php-op">.</span> <span class="php-str">"&lt;br&gt;"</span>;  <span class="php-cmt">// 3.33...</span>
+  <span class="php-kw">echo</span> <span class="php-str">"Kalan: "</span>     <span class="php-op">.</span> (<span class="php-var">$a</span> <span class="php-op">%</span> <span class="php-var">$b</span>) <span class="php-op">.</span> <span class="php-str">"&lt;br&gt;"</span>;  <span class="php-cmt">// 1</span>
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+
+    <!-- String Birleştirme -->
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">3. String Birleştirme Operatörü (<code class="op-tag">.</code>)</h6>
+    <div class="info-card">
+      <p>İki veya daha fazla metni birleştirmek için <strong>nokta (.) operatörü</strong> kullanılır.</p>
+      <div class="code-wrap" style="margin:.5rem 0 0">
+        <pre><code><span class="php-var">$ad</span>    <span class="php-op">=</span> <span class="php-str">"İslam"</span>;
+<span class="php-var">$soyad</span> <span class="php-op">=</span> <span class="php-str">"Ergün"</span>;
+
+<span class="php-kw">echo</span> <span class="php-var">$ad</span> <span class="php-op">.</span> <span class="php-str">" "</span> <span class="php-op">.</span> <span class="php-var">$soyad</span>;       <span class="php-cmt">// İslam Ergün</span>
+<span class="php-kw">echo</span> <span class="php-str">"Ankara"</span> <span class="php-op">.</span> <span class="php-str">"Başkentimiz"</span>; <span class="php-cmt">// AnkaraBaşkentimiz</span>
+<span class="php-kw">echo</span> <span class="php-str">"Ankara"</span> <span class="php-op">.</span> <span class="php-str">" "</span> <span class="php-op">.</span> <span class="php-str">"Başkent"</span>; <span class="php-cmt">// Ankara Başkent</span></code></pre>
+      </div>
+    </div>
+
+    <!-- Kıyas -->
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">4. Karşılaştırma (Kıyas) Operatörleri</h6>
+    <div class="table-card">
+      <table class="table mb-0">
+        <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Sonuç</th></tr></thead>
+        <tbody>
+          <tr><td><code class="op-tag">==</code></td><td>Eşittir</td><td><code>5 == 5</code></td><td>true</td></tr>
+          <tr><td><code class="op-tag">!=</code></td><td>Eşit Değil</td><td><code>5 != 3</code></td><td>true</td></tr>
+          <tr><td><code class="op-tag">&gt;</code></td><td>Büyüktür</td><td><code>5 &gt; 3</code></td><td>true</td></tr>
+          <tr><td><code class="op-tag">&lt;</code></td><td>Küçüktür</td><td><code>3 &lt; 5</code></td><td>true</td></tr>
+          <tr><td><code class="op-tag">&gt;=</code></td><td>Büyük veya Eşit</td><td><code>5 &gt;= 5</code></td><td>true</td></tr>
+          <tr><td><code class="op-tag">&lt;=</code></td><td>Küçük veya Eşit</td><td><code>3 &lt;= 5</code></td><td>true</td></tr>
+          <tr><td><code class="op-tag">===</code></td><td>Aynı değer VE aynı tip</td><td><code>"5" === 5</code></td><td>false</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="update-note">
+      <div class="un-title">📢 Ek Bilgi</div>
+      Slaytta olmayan ama önemli: <code>===</code> (üç eşittir) hem değeri hem veri tipini karşılaştırır. <code>"5" == 5</code> → true, ama <code>"5" === 5</code> → false (biri string, biri integer).
+    </div>
+
+    <!-- Mantıksal -->
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">5. Mantıksal Operatörler</h6>
+    <div class="table-card">
+      <table class="table mb-0">
+        <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td><code class="op-tag">AND</code> / <code class="op-tag">&amp;&amp;</code></td><td>Ve</td><td><code>$a AND $b</code></td><td>İkisi de true ise true</td></tr>
+          <tr><td><code class="op-tag">OR</code> / <code class="op-tag">||</code></td><td>Veya</td><td><code>$a OR $b</code></td><td>En az biri true ise true</td></tr>
+          <tr><td><code class="op-tag">!</code></td><td>Değil (NOT)</td><td><code>!$a</code></td><td>true → false, false → true</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 14. ARTTIRMA-AZALTMA ════════════════ -->
+  <section id="arttirma" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#d2a8ff22;color:var(--accent4)"><i class="fa-solid fa-up-right-from-square"></i></span>
+      Artırma &amp; Azaltma Operatörleri
+    </div>
+    <div class="s-desc">++ ve -- operatörlerinin önce/sonra kullanım farkı</div>
+
+    <div class="table-card">
+      <table class="table mb-0">
+        <thead><tr><th>Kullanım</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+        <tbody>
+          <tr><td><code class="op-tag">$a++</code></td><td>Önce kullan, sonra 1 artır</td><td>Post-increment</td></tr>
+          <tr><td><code class="op-tag">++$a</code></td><td>Önce 1 artır, sonra kullan</td><td>Pre-increment</td></tr>
+          <tr><td><code class="op-tag">$a--</code></td><td>Önce kullan, sonra 1 azalt</td><td>Post-decrement</td></tr>
+          <tr><td><code class="op-tag">--$a</code></td><td>Önce 1 azalt, sonra kullan</td><td>Pre-decrement</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="compare-grid">
+      <div class="c-side frontend">
+        <h6>Prefix: <code>++$a</code> (önce artır)</h6>
+        <div class="code-wrap" style="margin:0">
+          <pre><code><span class="php-var">$a</span> <span class="php-op">=</span> <span class="php-num">5</span>;
+<span class="php-kw">echo</span> ++<span class="php-var">$a</span>;
+<span class="php-cmt">// Önce $a = 5+1 = 6 olur
+// Sonra ekrana 6 yazar
+// Çıktı: 6</span></code></pre>
+        </div>
+      </div>
+      <div class="c-side backend">
+        <h6>Postfix: <code>$a++</code> (sonra artır)</h6>
+        <div class="code-wrap" style="margin:0">
+          <pre><code><span class="php-var">$a</span> <span class="php-op">=</span> <span class="php-num">5</span>;
+<span class="php-kw">echo</span> <span class="php-var">$a</span>++;
+<span class="php-cmt">// Önce ekrana 5 yazar
+// Sonra $a = 5+1 = 6 olur
+// Çıktı: 5</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <i class="fa-solid fa-triangle-exclamation c-icon"></i>
+      <strong>Slayttaki Hata:</strong> Slayttaki <code>printf ++$a</code> ifadesi hatalıdır. PHP'de <code>printf</code> değil <code>echo</code> kullanılır. Doğrusu: <code>echo ++$a;</code>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 15. IF-ELSE ═════════════════════════ -->
+  <section id="if-else" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#58a6ff22;color:var(--accent)"><i class="fa-solid fa-code-branch"></i></span>
+      If / Else — Program Denetimi
+    </div>
+    <div class="s-desc">Koşula göre programın akışını yönlendirme</div>
+
+    <div class="info-card">
+      <p>Bir koşul sağlanıyorsa (doğruysa) bir işlem, sağlanmıyorsa (yanlışsa) başka bir işlem yapılmasını sağlar.</p>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — If / Else If / Else</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$puan</span> <span class="php-op">=</span> <span class="php-num">72</span>;
+
+  <span class="php-kw">if</span> (<span class="php-var">$puan</span> <span class="php-op">&gt;=</span> <span class="php-num">85</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"Not: BEŞ"</span>;
+  } <span class="php-kw">elseif</span> (<span class="php-var">$puan</span> <span class="php-op">&gt;=</span> <span class="php-num">70</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"Not: DÖRT"</span>;   <span class="php-cmt">// ← Bu çalışır (72 &gt;= 70)</span>
+  } <span class="php-kw">elseif</span> (<span class="php-var">$puan</span> <span class="php-op">&gt;=</span> <span class="php-num">55</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"Not: ÜÇ"</span>;
+  } <span class="php-kw">elseif</span> (<span class="php-var">$puan</span> <span class="php-op">&gt;=</span> <span class="php-num">45</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"Not: İKİ"</span>;
+  } <span class="php-kw">elseif</span> (<span class="php-var">$puan</span> <span class="php-op">&gt;=</span> <span class="php-num">25</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"Not: BİR"</span>;
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"Not: SIFIR"</span>;
+  }
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+
+    <div class="info-card mt-2">
+      <h5>Ders Notundaki Puan-Not Tablosu</h5>
+      <div class="table-card mt-0">
+        <table class="table mb-0">
+          <thead><tr><th>Puan Aralığı</th><th>Not</th></tr></thead>
+          <tbody>
+            <tr><td>0 – 24</td><td><span class="tag tag-red">SIFIR</span></td></tr>
+            <tr><td>25 – 44</td><td><span class="tag tag-red">BİR</span></td></tr>
+            <tr><td>45 – 54</td><td><span class="tag tag-yellow">İKİ</span></td></tr>
+            <tr><td>55 – 69</td><td><span class="tag tag-yellow">ÜÇ</span></td></tr>
+            <tr><td>70 – 84</td><td><span class="tag tag-green">DÖRT</span></td></tr>
+            <tr><td>85 – 100</td><td><span class="tag tag-green">BEŞ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">Login Sistemi Örneği (Slayt 82)</h6>
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — Kullanıcı Girişi</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$kullanici_adi</span> <span class="php-op">=</span> <span class="php-str">"admin"</span>;
+  <span class="php-var">$sifre</span>         <span class="php-op">=</span> <span class="php-str">"1234"</span>;
+
+  <span class="php-kw">if</span> (<span class="php-var">$kullanici_adi</span> <span class="php-op">==</span> <span class="php-str">"admin"</span> <span class="php-op">&amp;&amp;</span> <span class="php-var">$sifre</span> <span class="php-op">==</span> <span class="php-str">"1234"</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"✅ Giriş başarılı! Hoş geldiniz."</span>;
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"❌ Hatalı kullanıcı adı veya şifre!"</span>;
+  }
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+
+    <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">İndirim Sistemi Örneği (Slayt 82)</h6>
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — İndirim Hesaplama</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$tutar</span> <span class="php-op">=</span> <span class="php-num">250</span>;  <span class="php-cmt">// Alışveriş tutarı</span>
+
+  <span class="php-kw">if</span> (<span class="php-var">$tutar</span> <span class="php-op">&gt;</span> <span class="php-num">200</span>) {
+      <span class="php-var">$indirim</span>     <span class="php-op">=</span> <span class="php-var">$tutar</span> <span class="php-op">*</span> <span class="php-num">0.20</span>;
+      <span class="php-var">$odeme</span>       <span class="php-op">=</span> <span class="php-var">$tutar</span> <span class="php-op">-</span> <span class="php-var">$indirim</span>;
+      <span class="php-kw">echo</span> <span class="php-str">"%20 indirim uygulandı. Ödenecek: "</span> <span class="php-op">.</span> <span class="php-var">$odeme</span> <span class="php-op">.</span> <span class="php-str">" TL"</span>;
+  } <span class="php-kw">elseif</span> (<span class="php-var">$tutar</span> <span class="php-op">&gt;</span> <span class="php-num">100</span>) {
+      <span class="php-var">$indirim</span>     <span class="php-op">=</span> <span class="php-var">$tutar</span> <span class="php-op">*</span> <span class="php-num">0.10</span>;
+      <span class="php-var">$odeme</span>       <span class="php-op">=</span> <span class="php-var">$tutar</span> <span class="php-op">-</span> <span class="php-var">$indirim</span>;
+      <span class="php-kw">echo</span> <span class="php-str">"%10 indirim uygulandı. Ödenecek: "</span> <span class="php-op">.</span> <span class="php-var">$odeme</span> <span class="php-op">.</span> <span class="php-str">" TL"</span>;
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"İndirim yok. Ödenecek: "</span> <span class="php-op">.</span> <span class="php-var">$tutar</span> <span class="php-op">.</span> <span class="php-str">" TL"</span>;
+  }
+  <span class="php-cmt">// 250 TL için çıktı: "%20 indirim uygulandı. Ödenecek: 200 TL"</span>
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 16. TERNARY ════════════════════════ -->
+  <section id="ternary" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f0883e22;color:#f0883e"><i class="fa-solid fa-question"></i></span>
+      Ternary (Koşula Bağlı) Operatör
+    </div>
+    <div class="s-desc">If-Else yapısının kısa hali — tek satırda koşul</div>
+
+    <div class="info-card">
+      <p><code>?</code> ve <code>:</code> karakterleri kullanılır. Excel'deki iç içe EĞER formülüne benzer.</p>
+      <p><strong>Sözdizimi:</strong></p>
+      <div class="code-wrap" style="margin:.5rem 0 0">
+        <pre><code><span class="php-var">$sonuc</span> <span class="php-op">=</span> (koşul) <span class="php-op">?</span> <span class="php-str">doğruysa_bu_değer</span> <span class="php-op">:</span> <span class="php-str">yanlışsa_bu_değer</span>;</code></pre>
+      </div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-header"><span class="lang-badge">PHP — Ternary Örnekleri</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-cmt">// Büyük sayıyı bul:</span>
+  <span class="php-var">$a</span> <span class="php-op">=</span> <span class="php-num">15</span>;
+  <span class="php-var">$b</span> <span class="php-op">=</span> <span class="php-num">9</span>;
+  <span class="php-var">$buyuk</span> <span class="php-op">=</span> (<span class="php-var">$a</span> <span class="php-op">&gt;</span> <span class="php-var">$b</span>) <span class="php-op">?</span> <span class="php-var">$a</span> <span class="php-op">:</span> <span class="php-var">$b</span>;
+  <span class="php-kw">echo</span> <span class="php-str">"Büyük olan: "</span> <span class="php-op">.</span> <span class="php-var">$buyuk</span>;  <span class="php-cmt">// Büyük olan: 15</span>
+
+  <span class="php-cmt">// Sıcaklık örneği (Slayt 80):</span>
+  <span class="php-var">$sicaklik</span> <span class="php-op">=</span> <span class="php-num">25</span>;
+  <span class="php-var">$durum</span> <span class="php-op">=</span> (<span class="php-var">$sicaklik</span> <span class="php-op">&lt;=</span> <span class="php-num">10</span>) <span class="php-op">?</span> <span class="php-str">"SOĞUK"</span>
+           <span class="php-op">:</span> ((<span class="php-var">$sicaklik</span> <span class="php-op">&lt;=</span> <span class="php-num">20</span>) <span class="php-op">?</span> <span class="php-str">"ILIK"</span> <span class="php-op">:</span> <span class="php-str">"SICAK"</span>);
+  <span class="php-kw">echo</span> <span class="php-var">$durum</span>;  <span class="php-cmt">// SICAK</span>
+
+  <span class="php-cmt">// Yaş kontrolü:</span>
+  <span class="php-var">$yas</span> <span class="php-op">=</span> <span class="php-num">20</span>;
+  <span class="php-var">$mesaj</span> <span class="php-op">=</span> (<span class="php-var">$yas</span> <span class="php-op">&gt;=</span> <span class="php-num">18</span>) <span class="php-op">?</span> <span class="php-str">"Reşitsiniz."</span> <span class="php-op">:</span> <span class="php-str">"Reşit değilsiniz."</span>;
+  <span class="php-kw">echo</span> <span class="php-var">$mesaj</span>;  <span class="php-cmt">// Reşitsiniz.</span>
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 17. FONKSİYONLAR ═══════════════════ -->
+  <section id="fonksiyonlar" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#d2a8ff22;color:var(--accent4)"><i class="fa-solid fa-function"></i></span>
+      gettype() &amp; settype()
+    </div>
+    <div class="s-desc">Değişken tipini öğrenmek ve değiştirmek için kullanılan fonksiyonlar</div>
+
+    <div class="compare-grid">
+      <div class="c-side frontend">
+        <h6><code>gettype()</code> — Tipi Öğren</h6>
+        <p style="font-size:.82rem;color:var(--text-muted);">Değişkenin veri tipini <strong>string olarak döndürür</strong>.</p>
+        <div class="code-wrap" style="margin:0">
+          <pre><code><span class="php-var">$x</span> <span class="php-op">=</span> <span class="php-num">42</span>;
+<span class="php-fn">gettype</span>(<span class="php-var">$x</span>); <span class="php-cmt">// "integer"</span>
+
+<span class="php-var">$y</span> <span class="php-op">=</span> <span class="php-str">"merhaba"</span>;
+<span class="php-fn">gettype</span>(<span class="php-var">$y</span>); <span class="php-cmt">// "string"</span>
+
+<span class="php-var">$z</span> <span class="php-op">=</span> <span class="php-num">3.14</span>;
+<span class="php-fn">gettype</span>(<span class="php-var">$z</span>); <span class="php-cmt">// "double"</span>
+
+<span class="php-var">$w</span> <span class="php-op">=</span> <span class="php-kw">true</span>;
+<span class="php-fn">gettype</span>(<span class="php-var">$w</span>); <span class="php-cmt">// "boolean"</span></code></pre>
+        </div>
+      </div>
+      <div class="c-side backend">
+        <h6><code>settype()</code> — Tipi Değiştir</h6>
+        <p style="font-size:.82rem;color:var(--text-muted);">Değişkenin tipini <strong>dönüştürür</strong>.</p>
+        <div class="code-wrap" style="margin:0">
+          <pre><code><span class="php-var">$sayi</span> <span class="php-op">=</span> <span class="php-num">12</span>;
+<span class="php-fn">settype</span>(<span class="php-var">$sayi</span>, <span class="php-str">"string"</span>);
+<span class="php-cmt">// $sayi artık "12" (metin)</span>
+
+<span class="php-var">$metin</span> <span class="php-op">=</span> <span class="php-str">"100.25"</span>;
+<span class="php-fn">settype</span>(<span class="php-var">$metin</span>, <span class="php-str">"float"</span>);
+<span class="php-cmt">// $metin artık 100.25 (ondalık)</span>
+
+<span class="php-var">$s</span> <span class="php-op">=</span> <span class="php-str">"1"</span>;
+<span class="php-fn">settype</span>(<span class="php-var">$s</span>, <span class="php-str">"integer"</span>);
+<span class="php-cmt">// $s artık 1 (tam sayı)</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card mt-2">
+      <h5>Olası Tip Değerleri</h5>
+      <div>
+        <span class="tag tag-blue">boolean</span>
+        <span class="tag tag-green">integer</span>
+        <span class="tag tag-yellow">float / double</span>
+        <span class="tag tag-purple">string</span>
+        <span class="tag tag-red">array</span>
+        <span class="tag tag-blue">object</span>
+        <span class="tag tag-green">null</span>
+      </div>
+    </div>
+
+    <div class="code-wrap mt-3">
+      <div class="code-header"><span class="lang-badge">PHP — Slayt 70 Dönen Değerler</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$a</span> <span class="php-op">=</span> <span class="php-num">12</span>;
+  <span class="php-fn">settype</span>(<span class="php-var">$a</span>, <span class="php-str">"string"</span>);
+  <span class="php-kw">echo</span> <span class="php-var">$a</span> <span class="php-op">.</span> <span class="php-str">" → "</span> <span class="php-op">.</span> <span class="php-fn">gettype</span>(<span class="php-var">$a</span>); <span class="php-cmt">// 12 → string</span>
+
+  <span class="php-var">$b</span> <span class="php-op">=</span> <span class="php-kw">true</span>;
+  <span class="php-fn">settype</span>(<span class="php-var">$b</span>, <span class="php-str">"integer"</span>);
+  <span class="php-kw">echo</span> <span class="php-var">$b</span> <span class="php-op">.</span> <span class="php-str">" → "</span> <span class="php-op">.</span> <span class="php-fn">gettype</span>(<span class="php-var">$b</span>); <span class="php-cmt">// 1 → integer</span>
+
+  <span class="php-var">$c</span> <span class="php-op">=</span> <span class="php-kw">false</span>;
+  <span class="php-fn">settype</span>(<span class="php-var">$c</span>, <span class="php-str">"integer"</span>);
+  <span class="php-kw">echo</span> <span class="php-var">$c</span> <span class="php-op">.</span> <span class="php-str">" → "</span> <span class="php-op">.</span> <span class="php-fn">gettype</span>(<span class="php-var">$c</span>); <span class="php-cmt">// 0 → integer</span>
+
+  <span class="php-var">$d</span> <span class="php-op">=</span> <span class="php-num">100.25</span>;
+  <span class="php-fn">settype</span>(<span class="php-var">$d</span>, <span class="php-str">"string"</span>);
+  <span class="php-kw">echo</span> <span class="php-var">$d</span> <span class="php-op">.</span> <span class="php-str">" → "</span> <span class="php-op">.</span> <span class="php-fn">gettype</span>(<span class="php-var">$d</span>); <span class="php-cmt">// 100.25 → string</span>
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 18. ISSET & EMPTY ════════════════════ -->
+  <section id="isset-empty" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#3fb95022;color:var(--accent3)"><i class="fa-solid fa-magnifying-glass"></i></span>
+      isset(), empty() &amp; is_integer()
+    </div>
+    <div class="s-desc">Değişken varlığını ve değerini kontrol etmek için kullanılan fonksiyonlar</div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="info-card h-100">
+          <h5><code>isset()</code></h5>
+          <p style="font-size:.83rem;color:var(--text-muted);">Değişkenin tanımlanıp tanımlanmadığını ve değerinin <code>null</code> olmadığını kontrol eder.</p>
+          <ul style="font-size:.82rem;color:var(--text-muted);padding-left:1rem">
+            <li>Değişken varsa → <code>true</code></li>
+            <li>Değişken yoksa → <code>false</code></li>
+            <li>Değişken null ise → <code>false</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card h-100">
+          <h5><code>empty()</code></h5>
+          <p style="font-size:.83rem;color:var(--text-muted);">Değişkenin "boş" kabul edilip edilmediğini kontrol eder. <code>isset()</code>'in tam tersi <strong>değildir</strong>; çok daha geniş kapsamlıdır.</p>
+          <ul style="font-size:.82rem;color:var(--text-muted);padding-left:1rem">
+            <li>Değişken tanımsızsa → <code>true</code></li>
+            <li><code>null</code>, <code>false</code>, <code>0</code>, <code>0.0</code> → <code>true</code></li>
+            <li><code>""</code>, <code>"0"</code>, boş dizi → <code>true</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card h-100">
+          <h5><code>is_integer()</code></h5>
+          <p style="font-size:.83rem;color:var(--text-muted);">Değişkenin tam sayı (integer) olup olmadığını sınar.</p>
+          <ul style="font-size:.82rem;color:var(--text-muted);padding-left:1rem">
+            <li>Tam sayı ise → <code>true</code></li>
+            <li>Değilse → <code>false</code></li>
+            <li>Takma adı: <code>is_int()</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap mt-2">
+      <div class="code-header"><span class="lang-badge">PHP — isset() &amp; empty() Örnekleri</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+      <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$sifre</span> <span class="php-op">=</span> <span class="php-str">"1234"</span>;
+
+  <span class="php-cmt">// isset kontrolü:</span>
+  <span class="php-kw">if</span> (<span class="php-fn">isset</span>(<span class="php-var">$sifre</span>)) {
+      <span class="php-kw">echo</span> <span class="php-str">"Şifre tanımlı."</span>;  <span class="php-cmt">// Bu çalışır</span>
+  }
+
+  <span class="php-cmt">// empty kontrolü — boş mu?</span>
+  <span class="php-kw">if</span> (<span class="php-fn">empty</span>(<span class="php-var">$sifre</span>)) {
+      <span class="php-kw">echo</span> <span class="php-str">"Şifre boş!"</span>;
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"Şifre dolu."</span>;  <span class="php-cmt">// Bu çalışır</span>
+  }
+
+  <span class="php-cmt">// ⚠️ DİKKAT: !isset() ve empty() aynı DEĞİLDİR!</span>
+  <span class="php-cmt">// $x = 0; → isset($x)=true, empty($x)=true, !isset($x)=false</span>
+  <span class="php-cmt">// Yani !isset($x) ≠ empty($x) — empty() daha geniş kapsamlıdır</span>
+
+  <span class="php-cmt">// is_integer:</span>
+  <span class="php-var">$sayi</span> <span class="php-op">=</span> <span class="php-num">42</span>;
+  <span class="php-kw">if</span> (<span class="php-fn">is_integer</span>(<span class="php-var">$sayi</span>)) {
+      <span class="php-kw">echo</span> <span class="php-str">"Bu bir tam sayıdır."</span>;  <span class="php-cmt">// Bu çalışır</span>
+  }
+<span class="php-tag">?&gt;</span></code></pre>
+    </div>
+
+    <div class="callout callout-info">
+      <i class="fa-solid fa-circle-info c-icon"></i>
+      <strong>PHP'de <code>!</code> (ünlem) işareti</strong> "tersi" anlamına gelir: <code>!true</code> → false, <code>!false</code> → true, <code>!isset($x)</code> → "x tanımlı değil"
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 19. SORU-CEVAP ════════════════════════ -->
+  <section id="soru-cevap" class="topic-section">
+    <div class="s-title">
+      <span class="icon-dot" style="background:#f78166 22;color:var(--accent2)"><i class="fa-solid fa-question-circle"></i></span>
+      Ders Alıştırmaları (Soru-Cevap)
+    </div>
+    <div class="s-desc">Slayttaki sorular ve detaylı çözümleri — Üzerine tıkla ve gör!</div>
+
+    <div class="qa-card">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="q-num">S1</span>
+        <span class="q-text">(5 × 3) / 5 sonucunu bulan PHP kodunu yazınız.</span>
+        <i class="fa-solid fa-chevron-down q-arrow"></i>
+      </div>
+      <div class="qa-a">
+        <div class="a-label">✅ Cevap</div>
+        <div class="code-wrap" style="margin:.5rem 0 0">
+          <div class="code-header"><span class="lang-badge">PHP</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
+          <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$sayi_1</span> <span class="php-op">=</span> <span class="php-num">5</span>;
+  <span class="php-var">$sayi_2</span> <span class="php-op">=</span> <span class="php-num">3</span>;
+  <span class="php-var">$sonuc</span>  <span class="php-op">=</span> (<span class="php-var">$sayi_1</span> <span class="php-op">*</span> <span class="php-var">$sayi_2</span>) <span class="php-op">/</span> <span class="php-var">$sayi_1</span>;
+  <span class="php-kw">echo</span> <span class="php-str">"Sonuç: "</span> <span class="php-op">.</span> <span class="php-var">$sonuc</span>;
+  <span class="php-cmt">// Sonuç: 3</span>
+<span class="php-tag">?&gt;</span></code></pre>
+        </div>
+        <p style="font-size:.83rem;color:var(--text-muted);margin-top:.6rem">İşlem: (5 × 3) = 15 → 15 / 5 = <strong>3</strong></p>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="q-num">S2</span>
+        <span class="q-text">"Musa" adlı bir değişken tanımlayın ve ekrana "Selam Musa" yazdırın.</span>
+        <i class="fa-solid fa-chevron-down q-arrow"></i>
+      </div>
+      <div class="qa-a">
+        <div class="a-label">✅ Cevap</div>
+        <div class="code-wrap" style="margin:.5rem 0 0">
+          <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$isim</span>  <span class="php-op">=</span> <span class="php-str">'Musa'</span>;
+  <span class="php-var">$sonuc</span> <span class="php-op">=</span> <span class="php-str">'Selam '</span> <span class="php-op">.</span> <span class="php-var">$isim</span>;
+  <span class="php-kw">echo</span> <span class="php-var">$sonuc</span>;
+  <span class="php-cmt">// Çıktı: Selam Musa</span>
+<span class="php-tag">?&gt;</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="q-num">S3</span>
+        <span class="q-text">Sıcaklık değerine göre SOĞUK / ILIK / SICAK yazdıran PHP kodu yazın. (≤10: SOĞUK, 11-20: ILIK, >20: SICAK)</span>
+        <i class="fa-solid fa-chevron-down q-arrow"></i>
+      </div>
+      <div class="qa-a">
+        <div class="a-label">✅ Cevap — if/else ile</div>
+        <div class="code-wrap" style="margin:.5rem 0 0">
+          <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$sicaklik</span> <span class="php-op">=</span> <span class="php-num">15</span>;  <span class="php-cmt">// Buraya farklı değerler dene</span>
+
+  <span class="php-kw">if</span> (<span class="php-var">$sicaklik</span> <span class="php-op">&lt;=</span> <span class="php-num">10</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"SOĞUK"</span>;
+  } <span class="php-kw">elseif</span> (<span class="php-var">$sicaklik</span> <span class="php-op">&lt;=</span> <span class="php-num">20</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"ILIK"</span>;      <span class="php-cmt">// 15 ≤ 20 olduğu için bu çalışır</span>
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"SICAK"</span>;
+  }
+<span class="php-tag">?&gt;</span></code></pre>
+        </div>
+        <div class="a-label" style="margin-top:1rem">✅ Ternary ile (kısa yol)</div>
+        <div class="code-wrap">
+          <pre><code><span class="php-var">$durum</span> <span class="php-op">=</span> (<span class="php-var">$sicaklik</span> <span class="php-op">&lt;=</span> <span class="php-num">10</span>) <span class="php-op">?</span> <span class="php-str">"SOĞUK"</span>
+         <span class="php-op">:</span> ((<span class="php-var">$sicaklik</span> <span class="php-op">&lt;=</span> <span class="php-num">20</span>) <span class="php-op">?</span> <span class="php-str">"ILIK"</span> <span class="php-op">:</span> <span class="php-str">"SICAK"</span>);
+<span class="php-kw">echo</span> <span class="php-var">$durum</span>;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="q-num">S4</span>
+        <span class="q-text">Kullanıcı adı "admin" ve şifre "1234" kontrolü — doğruysa "Giriş başarılı", yanlışsa "Hatalı giriş" yazdır.</span>
+        <i class="fa-solid fa-chevron-down q-arrow"></i>
+      </div>
+      <div class="qa-a">
+        <div class="a-label">✅ Cevap</div>
+        <div class="code-wrap" style="margin:.5rem 0 0">
+          <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$kullanici</span> <span class="php-op">=</span> <span class="php-str">"admin"</span>;
+  <span class="php-var">$sifre</span>     <span class="php-op">=</span> <span class="php-str">"1234"</span>;
+
+  <span class="php-kw">if</span> (<span class="php-var">$kullanici</span> <span class="php-op">==</span> <span class="php-str">"admin"</span> <span class="php-op">&amp;&amp;</span> <span class="php-var">$sifre</span> <span class="php-op">==</span> <span class="php-str">"1234"</span>) {
+      <span class="php-kw">echo</span> <span class="php-str">"Giriş başarılı!"</span>;
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"Hatalı giriş!"</span>;
+  }
+<span class="php-tag">?&gt;</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="q-num">S5</span>
+        <span class="q-text">Alışveriş indirim sistemi: 0-100 TL → indirim yok, 100-200 TL → %10 indirim, 200+ TL → %20 indirim.</span>
+        <i class="fa-solid fa-chevron-down q-arrow"></i>
+      </div>
+      <div class="qa-a">
+        <div class="a-label">✅ Cevap</div>
+        <div class="code-wrap" style="margin:.5rem 0 0">
+          <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-var">$tutar</span> <span class="php-op">=</span> <span class="php-num">150</span>;  <span class="php-cmt">// Test için 150 TL</span>
+
+  <span class="php-kw">if</span> (<span class="php-var">$tutar</span> <span class="php-op">&gt;</span> <span class="php-num">200</span>) {
+      <span class="php-var">$odeme</span> <span class="php-op">=</span> <span class="php-var">$tutar</span> <span class="php-op">-</span> (<span class="php-var">$tutar</span> <span class="php-op">*</span> <span class="php-num">0.20</span>);
+      <span class="php-kw">echo</span> <span class="php-str">"%20 indirimli fiyat: "</span> <span class="php-op">.</span> <span class="php-var">$odeme</span> <span class="php-op">.</span> <span class="php-str">" TL"</span>;
+  } <span class="php-kw">elseif</span> (<span class="php-var">$tutar</span> <span class="php-op">&gt;</span> <span class="php-num">100</span>) {
+      <span class="php-var">$odeme</span> <span class="php-op">=</span> <span class="php-var">$tutar</span> <span class="php-op">-</span> (<span class="php-var">$tutar</span> <span class="php-op">*</span> <span class="php-num">0.10</span>);
+      <span class="php-kw">echo</span> <span class="php-str">"%10 indirimli fiyat: "</span> <span class="php-op">.</span> <span class="php-var">$odeme</span> <span class="php-op">.</span> <span class="php-str">" TL"</span>;  <span class="php-cmt">// 135 TL</span>
+  } <span class="php-kw">else</span> {
+      <span class="php-kw">echo</span> <span class="php-str">"İndirim yok. Ödenecek tutar: "</span> <span class="php-op">.</span> <span class="php-var">$tutar</span> <span class="php-op">.</span> <span class="php-str">" TL"</span>;
+  }
+<span class="php-tag">?&gt;</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="q-num">S6</span>
+        <span class="q-text">1'den 100'e kadar olan sayıları PHP ile nasıl ekrana yazarız? (Neden PHP daha avantajlı?)</span>
+        <i class="fa-solid fa-chevron-down q-arrow"></i>
+      </div>
+      <div class="qa-a">
+        <div class="a-label">✅ Cevap</div>
+        <p style="font-size:.83rem;color:var(--text-muted);margin-top:.7rem">HTML ile 100 satır yazmanız gerekirken PHP ile sadece <strong>3 satır</strong> yeterlidir:</p>
+        <div class="code-wrap">
+          <pre><code><span class="php-tag">&lt;?php</span>
+  <span class="php-kw">for</span> (<span class="php-var">$i</span> <span class="php-op">=</span> <span class="php-num">1</span>; <span class="php-var">$i</span> <span class="php-op">&lt;=</span> <span class="php-num">100</span>; <span class="php-var">$i</span>++) {
+      <span class="php-kw">echo</span> <span class="php-var">$i</span> <span class="php-op">.</span> <span class="php-str">"&lt;br&gt;"</span>;
+  }
+<span class="php-tag">?&gt;</span>
+<span class="php-cmt">// Bu kod 1'den 100'e kadar tüm sayıları alt alta yazar</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Link -->
+    <div style="text-align:center;margin-top:2.5rem;padding:2rem;background:linear-gradient(135deg,#1a1f35,#0d1117);border:1px solid var(--border);border-radius:16px;">
+      <div style="font-size:2rem;margin-bottom:.5rem">🧪</div>
+      <h5 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff">Hazır mısın?</h5>
+      <p style="color:var(--text-muted);font-size:.88rem">Öğrendiklerini test et! Sınavda çıkabilecek 20 soru seni bekliyor.</p>
+      <a href="test.html" class="test-btn" style="font-size:.95rem;padding:.6rem 1.8rem;display:inline-block">
+        <i class="fa-solid fa-flask-vial me-2"></i>Sınav Testini Başlat
+      </a>
+    </div>
+
+  </section>
+
+  <div class="page-footer">
+    <strong style="color:var(--accent)">İnternet Programcılığı I</strong> — Mardin Artuklu Üniversitesi, Bilgisayar Programlama<br>
+    Öğr. Gör. Merve BABAOĞLU &nbsp;|&nbsp; İslam ERGÜN &nbsp;|&nbsp; 2024–2025
+  </div>
+</main>
+</div>
+
+<!-- Scroll Top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast-copied" id="toastCopied">✅ Kopyalandı!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Q&A Toggle
+  function toggleQA(el) {
+    const card = el.closest('.qa-card');
+    const answer = card.querySelector('.qa-a');
+    const isOpen = el.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.qa-q.open').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.style.display = 'none';
+    });
+    if (!isOpen) {
+      el.classList.add('open');
+      answer.style.display = 'block';
+    }
+  }
+
+  // Copy Code
+  function copyCode(btn) {
+    const pre = btn.closest('.code-wrap').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Kopyalandı';
+      const toast = document.getElementById('toastCopied');
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); btn.textContent = 'Kopyala'; }, 2000);
+    });
+  }
+
+  // Scroll Top
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('.topic-section');
+  const navLinks = document.querySelectorAll('.sidebar .nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
