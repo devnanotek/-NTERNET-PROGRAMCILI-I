@@ -13,10 +13,13 @@
 
 </head>
 <body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 
 <!-- TOP NAV -->
 <nav class="top-nav d-flex align-items-center justify-content-between">
-  <div class="d-flex align-items-center gap-3">
+  <div class="d-flex align-items-center gap-2">
+    <button id="menu-toggle" class="menu-btn d-lg-none"><i class="fa-solid fa-bars"></i></button>
     <a href="index.html" class="brand">İnternet<span>Prog.</span></a>
     <span class="badge-php">PHP</span>
     <span class="badge-php" style="background:#0e4a2b;color:#3fb950;">MySQL</span>
@@ -144,15 +147,17 @@
     </div>
 
     <div class="table-card">
-      <table class="table table-borderless mb-0">
-        <thead><tr><th>Özellik</th><th>Frontend</th><th>Backend</th></tr></thead>
-        <tbody>
-          <tr><td>Kullanıcı görebilir mi?</td><td><span class="tag tag-green">Evet</span></td><td><span class="tag tag-red">Hayır</span></td></tr>
-          <tr><td>Nerede çalışır?</td><td>Tarayıcıda</td><td>Sunucuda</td></tr>
-          <tr><td>Diller</td><td>HTML, CSS, JS</td><td>PHP, Python, Java…</td></tr>
-          <tr><td>Odak</td><td>Tasarım &amp; Kullanıcı Deneyimi</td><td>Mantık &amp; Veri</td></tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table table-borderless mb-0">
+          <thead><tr><th>Özellik</th><th>Frontend</th><th>Backend</th></tr></thead>
+          <tbody>
+            <tr><td>Kullanıcı görebilir mi?</td><td><span class="tag tag-green">Evet</span></td><td><span class="tag tag-red">Hayır</span></td></tr>
+            <tr><td>Nerede çalışır?</td><td>Tarayıcıda</td><td>Sunucuda</td></tr>
+            <tr><td>Diller</td><td>HTML, CSS, JS</td><td>PHP, Python, Java…</td></tr>
+            <tr><td>Odak</td><td>Tasarım &amp; Kullanıcı Deneyimi</td><td>Mantık &amp; Veri</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -272,7 +277,8 @@
     </div>
 
     <div class="table-card mt-2">
-      <table class="table table-borderless mb-0">
+      <div class="table-responsive">
+        <table class="table table-borderless mb-0">
         <thead><tr><th>Uzantı</th><th>Anlamı</th><th>Örnek</th></tr></thead>
         <tbody>
           <tr><td><code class="op-tag">.com</code></td><td>Commercial (Ticari)</td><td>google.com</td></tr>
@@ -287,6 +293,7 @@
           <tr><td><code class="op-tag">.tr</code></td><td>Türkiye ülke kodu</td><td>artuklu.edu.tr</td></tr>
         </tbody>
       </table>
+      </div>
     </div>
   </section>
 
@@ -697,17 +704,19 @@
     <!-- Aritmetik -->
     <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">2. Aritmetik Operatörler</h6>
     <div class="table-card">
-      <table class="table mb-0">
-        <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Sonuç</th></tr></thead>
-        <tbody>
-          <tr><td><code class="op-tag">+</code></td><td>Toplama</td><td><code>5 + 3</code></td><td><code>8</code></td></tr>
-          <tr><td><code class="op-tag">-</code></td><td>Çıkarma</td><td><code>10 - 4</code></td><td><code>6</code></td></tr>
-          <tr><td><code class="op-tag">*</code></td><td>Çarpma</td><td><code>4 * 3</code></td><td><code>12</code></td></tr>
-          <tr><td><code class="op-tag">/</code></td><td>Bölme</td><td><code>15 / 3</code></td><td><code>5</code></td></tr>
-          <tr><td><code class="op-tag">%</code></td><td>Mod (Kalan)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
-          <tr><td><code class="op-tag">**</code></td><td>Üs Alma (PHP 5.6+)</td><td><code>2 ** 8</code></td><td><code>256</code></td></tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Sonuç</th></tr></thead>
+          <tbody>
+            <tr><td><code class="op-tag">+</code></td><td>Toplama</td><td><code>5 + 3</code></td><td><code>8</code></td></tr>
+            <tr><td><code class="op-tag">-</code></td><td>Çıkarma</td><td><code>10 - 4</code></td><td><code>6</code></td></tr>
+            <tr><td><code class="op-tag">*</code></td><td>Çarpma</td><td><code>4 * 3</code></td><td><code>12</code></td></tr>
+            <tr><td><code class="op-tag">/</code></td><td>Bölme</td><td><code>15 / 3</code></td><td><code>5</code></td></tr>
+            <tr><td><code class="op-tag">%</code></td><td>Mod (Kalan)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+            <tr><td><code class="op-tag">**</code></td><td>Üs Alma (PHP 5.6+)</td><td><code>2 ** 8</code></td><td><code>256</code></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <div class="code-wrap">
       <div class="code-header"><span class="lang-badge">PHP — Aritmetik Örnek</span><button class="copy-btn" onclick="copyCode(this)">Kopyala</button></div>
@@ -740,18 +749,20 @@
     <!-- Kıyas -->
     <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">4. Karşılaştırma (Kıyas) Operatörleri</h6>
     <div class="table-card">
-      <table class="table mb-0">
-        <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Sonuç</th></tr></thead>
-        <tbody>
-          <tr><td><code class="op-tag">==</code></td><td>Eşittir</td><td><code>5 == 5</code></td><td>true</td></tr>
-          <tr><td><code class="op-tag">!=</code></td><td>Eşit Değil</td><td><code>5 != 3</code></td><td>true</td></tr>
-          <tr><td><code class="op-tag">&gt;</code></td><td>Büyüktür</td><td><code>5 &gt; 3</code></td><td>true</td></tr>
-          <tr><td><code class="op-tag">&lt;</code></td><td>Küçüktür</td><td><code>3 &lt; 5</code></td><td>true</td></tr>
-          <tr><td><code class="op-tag">&gt;=</code></td><td>Büyük veya Eşit</td><td><code>5 &gt;= 5</code></td><td>true</td></tr>
-          <tr><td><code class="op-tag">&lt;=</code></td><td>Küçük veya Eşit</td><td><code>3 &lt;= 5</code></td><td>true</td></tr>
-          <tr><td><code class="op-tag">===</code></td><td>Aynı değer VE aynı tip</td><td><code>"5" === 5</code></td><td>false</td></tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Sonuç</th></tr></thead>
+          <tbody>
+            <tr><td><code class="op-tag">==</code></td><td>Eşittir</td><td><code>5 == 5</code></td><td>true</td></tr>
+            <tr><td><code class="op-tag">!=</code></td><td>Eşit Değil</td><td><code>5 != 3</code></td><td>true</td></tr>
+            <tr><td><code class="op-tag">&gt;</code></td><td>Büyüktür</td><td><code>5 &gt; 3</code></td><td>true</td></tr>
+            <tr><td><code class="op-tag">&lt;</code></td><td>Küçüktür</td><td><code>3 &lt; 5</code></td><td>true</td></tr>
+            <tr><td><code class="op-tag">&gt;=</code></td><td>Büyük veya Eşit</td><td><code>5 &gt;= 5</code></td><td>true</td></tr>
+            <tr><td><code class="op-tag">&lt;=</code></td><td>Küçük veya Eşit</td><td><code>3 &lt;= 5</code></td><td>true</td></tr>
+            <tr><td><code class="op-tag">===</code></td><td>Aynı değer VE aynı tip</td><td><code>"5" === 5</code></td><td>false</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <div class="update-note">
       <div class="un-title">📢 Ek Bilgi</div>
@@ -761,14 +772,16 @@
     <!-- Mantıksal -->
     <h6 style="font-family:'Sora',sans-serif;color:#fff;font-weight:700;margin-top:1.5rem;">5. Mantıksal Operatörler</h6>
     <div class="table-card">
-      <table class="table mb-0">
-        <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Açıklama</th></tr></thead>
-        <tbody>
-          <tr><td><code class="op-tag">AND</code> / <code class="op-tag">&amp;&amp;</code></td><td>Ve</td><td><code>$a AND $b</code></td><td>İkisi de true ise true</td></tr>
-          <tr><td><code class="op-tag">OR</code> / <code class="op-tag">||</code></td><td>Veya</td><td><code>$a OR $b</code></td><td>En az biri true ise true</td></tr>
-          <tr><td><code class="op-tag">!</code></td><td>Değil (NOT)</td><td><code>!$a</code></td><td>true → false, false → true</td></tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Operatör</th><th>Anlamı</th><th>Örnek</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td><code class="op-tag">AND</code> / <code class="op-tag">&amp;&amp;</code></td><td>Ve</td><td><code>$a AND $b</code></td><td>İkisi de true ise true</td></tr>
+            <tr><td><code class="op-tag">OR</code> / <code class="op-tag">||</code></td><td>Veya</td><td><code>$a OR $b</code></td><td>En az biri true ise true</td></tr>
+            <tr><td><code class="op-tag">!</code></td><td>Değil (NOT)</td><td><code>!$a</code></td><td>true → false, false → true</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -781,15 +794,17 @@
     <div class="s-desc">++ ve -- operatörlerinin önce/sonra kullanım farkı</div>
 
     <div class="table-card">
-      <table class="table mb-0">
-        <thead><tr><th>Kullanım</th><th>Anlamı</th><th>Örnek</th></tr></thead>
-        <tbody>
-          <tr><td><code class="op-tag">$a++</code></td><td>Önce kullan, sonra 1 artır</td><td>Post-increment</td></tr>
-          <tr><td><code class="op-tag">++$a</code></td><td>Önce 1 artır, sonra kullan</td><td>Pre-increment</td></tr>
-          <tr><td><code class="op-tag">$a--</code></td><td>Önce kullan, sonra 1 azalt</td><td>Post-decrement</td></tr>
-          <tr><td><code class="op-tag">--$a</code></td><td>Önce 1 azalt, sonra kullan</td><td>Pre-decrement</td></tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Kullanım</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+          <tbody>
+            <tr><td><code class="op-tag">$a++</code></td><td>Önce kullan, sonra 1 artır</td><td>Post-increment</td></tr>
+            <tr><td><code class="op-tag">++$a</code></td><td>Önce 1 artır, sonra kullan</td><td>Pre-increment</td></tr>
+            <tr><td><code class="op-tag">$a--</code></td><td>Önce kullan, sonra 1 azalt</td><td>Post-decrement</td></tr>
+            <tr><td><code class="op-tag">--$a</code></td><td>Önce 1 azalt, sonra kullan</td><td>Pre-decrement</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="compare-grid">
@@ -857,17 +872,19 @@
     <div class="info-card mt-2">
       <h5>Ders Notundaki Puan-Not Tablosu</h5>
       <div class="table-card mt-0">
-        <table class="table mb-0">
-          <thead><tr><th>Puan Aralığı</th><th>Not</th></tr></thead>
-          <tbody>
-            <tr><td>0 – 24</td><td><span class="tag tag-red">SIFIR</span></td></tr>
-            <tr><td>25 – 44</td><td><span class="tag tag-red">BİR</span></td></tr>
-            <tr><td>45 – 54</td><td><span class="tag tag-yellow">İKİ</span></td></tr>
-            <tr><td>55 – 69</td><td><span class="tag tag-yellow">ÜÇ</span></td></tr>
-            <tr><td>70 – 84</td><td><span class="tag tag-green">DÖRT</span></td></tr>
-            <tr><td>85 – 100</td><td><span class="tag tag-green">BEŞ</span></td></tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead><tr><th>Puan Aralığı</th><th>Not</th></tr></thead>
+            <tbody>
+              <tr><td>0 – 24</td><td><span class="tag tag-red">SIFIR</span></td></tr>
+              <tr><td>25 – 44</td><td><span class="tag tag-red">BİR</span></td></tr>
+              <tr><td>45 – 54</td><td><span class="tag tag-yellow">İKİ</span></td></tr>
+              <tr><td>55 – 69</td><td><span class="tag tag-yellow">ÜÇ</span></td></tr>
+              <tr><td>70 – 84</td><td><span class="tag tag-green">DÖRT</span></td></tr>
+              <tr><td>85 – 100</td><td><span class="tag tag-green">BEŞ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -1268,7 +1285,7 @@
 
   <div class="page-footer">
     <strong style="color:var(--accent)">İnternet Programcılığı I</strong> — Mardin Artuklu Üniversitesi, Bilgisayar Programlama<br>
-    Öğr. Gör. Merve BABAOĞLU &nbsp;|&nbsp; İslam ERGÜN - DEVNANOTEK &nbsp;|&nbsp; 2024–2025
+    Öğr. Gör. Merve BABAOĞLU &nbsp;|&nbsp; İslam ERGÜN - DEVNANOTEK &nbsp;|&nbsp; 2025–2026
   </div>
 </main>
 </div>

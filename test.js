@@ -1,7 +1,7 @@
 /**
  * Proje: İnternet Programcılığı I - Sınav Testi Mantığı
  * Hazırlayan: İslam ERGÜN - DEVNANOTEK (NANOTEK)
- * Tarih: 2024-2025
+ * Tarih: 2025-2026
  */
 
 const questions = [
@@ -280,6 +280,7 @@ function startExam() {
     renderQuestions();
     renderQNav();
     startTimer();
+    setupMobileHooks();
 }
 
 /**
@@ -472,6 +473,19 @@ function gosterSonucPaneli(c, w, e) {
 
   $('#scorePanel').fadeIn().css('display', 'block');
   $('html, body').animate({ scrollTop: $('#scorePanel').offset().top - 100 }, 800);
+}
+
+/**
+ * Mobil cihazlar için ek iyileştirmeler
+ */
+function setupMobileHooks() {
+    const overlay = $('#sidebarOverlay');
+    
+    // Test sayfasında sidebar yok ama overlay tıklanırsa (eğer bir şekilde açılırsa) kapat
+    overlay.on('click', function() {
+        overlay.removeClass('show');
+        $('body').removeClass('overflow-hidden');
+    });
 }
 
 function retryTest() {

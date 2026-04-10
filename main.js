@@ -1,7 +1,7 @@
 /**
  * Proje: İnternet Programcılığı I - Ders Notları Ana Sayfa Mantığı
  * Hazırlayan: İslam ERGÜN - DEVNANOTEK (NANOTEK)
- * Tarih: 2024-2025
+ * Tarih: 2025-2026
  */
 
 $(document).ready(function() {
@@ -9,9 +9,9 @@ $(document).ready(function() {
 });
 
 function initMainPage() {
-    setupQAHandlers();
     setupScrollHandlers();
     setupActiveLinks();
+    setupMobileMenu();
 }
 
 /**
@@ -98,7 +98,28 @@ function setupActiveLinks() {
     });
 }
 
-function setupQAHandlers() {
-    // HTML içindeki onclick'leri korumak için burayı boş bırakıyoruz 
-    // veya dinamik olarak bağlayabiliriz. Şu anki yapıda HTML içinden çağrılıyor.
+/**
+ * Mobil menü açılış/kapanış kontrolü
+ */
+function setupMobileMenu() {
+    const menuBtn = $('#menu-toggle');
+    const sidebar = $('.sidebar');
+    const overlay = $('#sidebarOverlay');
+    const navLinks = $('.sidebar .nav-link');
+
+    function toggleMenu() {
+        sidebar.toggleClass('show');
+        overlay.toggleClass('show');
+        $('body').toggleClass('overflow-hidden');
+    }
+
+    menuBtn.on('click', toggleMenu);
+    overlay.on('click', toggleMenu);
+
+    // Linke tıklandığında menüyü kapat (mobilde)
+    navLinks.on('click', function() {
+        if (sidebar.hasClass('show')) {
+            toggleMenu();
+        }
+    });
 }
